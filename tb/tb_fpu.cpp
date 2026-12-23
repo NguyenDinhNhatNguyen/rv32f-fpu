@@ -20,19 +20,21 @@ extern "C" {
 #include <cstring>
 #include <deque>
 #include <random>
-#include <set>
 #include <string>
+#include <vector>
 
-enum Op { ADD, SUB, MUL, SGNJ, SGNJN, SGNJX, MIN, MAX, EQ, LT, LE, CLASS, F2I, F2U, I2F, U2F, DIV, SQRT, NUM_OPS };
+enum Op { ADD, SUB, MUL, SGNJ, SGNJN, SGNJX, MIN, MAX, EQ, LT, LE, CLASS, F2I, F2U, I2F, U2F, DIV, SQRT, MADD, MSUB, NMSUB, NMADD, NUM_OPS };
 static const char *op_name[NUM_OPS] = {"add", "sub", "mul", "sgnj", "sgnjn", "sgnjx", "min", "max",
-                                       "eq",  "lt",  "le",  "class", "f2i", "f2u", "i2f", "u2f", "div", "sqrt"};
+                                       "eq",  "lt",  "le",  "class", "f2i", "f2u", "i2f", "u2f", "div", "sqrt",
+                                       "madd", "msub", "nmsub", "nmadd"};
+static bool is_fma(int op) { return op >= MADD; }
 static const char *rm_name[5] = {"rne", "rtz", "rdn", "rup", "rmm"};
 static const uint_fast8_t sf_rm[5] = {softfloat_round_near_even, softfloat_round_minMag, softfloat_round_min,
                                       softfloat_round_max, softfloat_round_near_maxMag};
 
 struct Item {
   int op, rm;
-  uint32_t a, b, res;
+  uint32_t a, b, c, res;
   uint8_t flags, tag;
 };
 
@@ -61,6 +63,10 @@ static void reference(Item &t) {
     case MUL: t.res = f32_mul(a, b).v; break;
     case DIV: t.res = f32_div(a, b).v; break;
     case SQRT: t.res = f32_sqrt(a).v; break;
+    case MADD: t.res = f32_mulAdd(a, b, {t.c}).v; break;
+    case MSUB: t.res = f32_mulAdd(a, b, {t.c ^ 0x80000000}).v; break;
+    case NMSUB: t.res = f32_mulAdd({t.a ^ 0x80000000}, b, {t.c}).v; break;
+    case NMADD: t.res = f32_mulAdd({t.a ^ 0x80000000}, b, {t.c ^ 0x80000000}).v; break;
     case SGNJ: t.res = (t.a & 0x7fffffff) | (t.b & 0x80000000); break;
     case SGNJN: t.res = (t.a & 0x7fffffff) | (~t.b & 0x80000000); break;
     case SGNJX: t.res = t.a ^ (t.b & 0x80000000); break;
@@ -125,6 +131,7 @@ static Item random_item() {
   t.rm = rng() % 5;
   t.a = rand_float();
   t.b = rand_float();
+  t.c = rand_float();
   uint32_t near = rng() % 8;
   if (near == 0) t.b = t.a ^ (rng() & 0x80000003);  // cancellation
   if (near == 1 && t.op == MUL) {                   // product close to the subnormal boundary
@@ -135,6 +142,13 @@ static Item random_item() {
   if (near == 2) {  // every pair of classes equally often
     t.a = rand_of_class(rng() % 10);
     t.b = rand_of_class(rng() % 10);
+    t.c = rand_of_class(rng() % 10);
+  }
+  if (is_fma(t.op) && (near == 3 || near == 4)) {  // addend close to the product
+    softfloat_roundingMode = softfloat_round_near_even;
+    uint32_t p = f32_mul({t.a}, {t.b}).v;
+    if (near == 3) t.c = p ^ (rng() & 0x80000000) ^ (rng() & 3);          // cancellation
+    else t.c = (rng() & 0x807fffff) | ((((p >> 23) + rng() % 64 - 32) & 0xff) << 23);  // overlap
   }
   if (t.op == I2F || t.op == U2F) t.a = (rng() & 1) ? rng() >> (rng() % 32) : -(rng() >> (rng() % 32));
   reference(t);
@@ -151,7 +165,8 @@ static bool read_vector(Item &t) {
   t.rm = vec_rm;
   unsigned flags;
   bool unary = vec_op == F2I || vec_op == F2U || vec_op == I2F || vec_op == U2F || vec_op == SQRT;
-  int n = unary ? sscanf(line, "%x %x %x", &t.a, &t.res, &flags)
+  int n = is_fma(vec_op) ? sscanf(line, "%x %x %x %x %x", &t.a, &t.b, &t.c, &t.res, &flags) - 1
+          : unary ? sscanf(line, "%x %x %x", &t.a, &t.res, &flags)
                 : sscanf(line, "%x %x %x %x", &t.a, &t.b, &t.res, &flags);
   if (n != (unary ? 3 : 4)) {
     fprintf(stderr, "bad vector: %s", line);
@@ -202,7 +217,7 @@ int main(int argc, char **argv) {
   dut.eval();
 
   std::deque<Item> queue;
-  std::set<int> cov_rm, cov_class;
+  std::vector<bool> cov_rm(NUM_OPS * 5), cov_class(NUM_OPS * 1000);
   Item next{};
   bool have = false, done = false, stalled = false;
   uint32_t held_res = 0, held_flags = 0, held_tag = 0;
@@ -240,6 +255,7 @@ int main(int argc, char **argv) {
     dut.rm_i = next.rm;
     dut.a_i = next.a;
     dut.b_i = next.b;
+    dut.c_i = next.c;
     dut.tag_i = next.tag;
     dut.ready_i = (int)(rng() % 8) < out_rate;
     dut.eval();
@@ -266,8 +282,8 @@ int main(int argc, char **argv) {
         if (took < lat_min[t.op]) lat_min[t.op] = took;
         if (took > lat_max[t.op]) lat_max[t.op] = took;
         if (dut.result_o != t.res || dut.flags_o != t.flags || dut.tag_o != t.tag) {
-          printf("FAIL %s.%s a=%08x b=%08x got %08x/%02x tag %d, expected %08x/%02x tag %d\n", op_name[t.op],
-                 rm_name[t.rm], t.a, t.b, dut.result_o, dut.flags_o, dut.tag_o, t.res, t.flags, t.tag);
+          printf("FAIL %s.%s a=%08x b=%08x c=%08x got %08x/%02x tag %d, expected %08x/%02x tag %d\n", op_name[t.op],
+                 rm_name[t.rm], t.a, t.b, t.c, dut.result_o, dut.flags_o, dut.tag_o, t.res, t.flags, t.tag);
           errors++;
         }
       }
@@ -281,8 +297,8 @@ int main(int argc, char **argv) {
     if (fire) {
       queue.push_back(next);
       fired_at = cycle;
-      cov_rm.insert(next.op * 5 + next.rm);
-      cov_class.insert(next.op * 100 + fclass(next.a) * 10 + fclass(next.b));
+      cov_rm[next.op * 5 + next.rm] = true;
+      cov_class[next.op * 1000 + (is_fma(next.op) ? fclass(next.c) * 100 : 0) + fclass(next.a) * 10 + fclass(next.b)] = true;
       sent++;
       have = false;
     }
@@ -294,13 +310,17 @@ int main(int argc, char **argv) {
     dut.eval();
   }
 
-  // Every operation with every rounding mode, and every pair of operand classes. Integer
+  // Every operation with every rounding mode, and every combination of operand classes. Integer
   // sources (i2f, u2f) have no operand classes.
-  if (random_mode && count >= 100000 && !errors) {
-    size_t cls = 0;
-    for (int c : cov_class) cls += c / 100 != I2F && c / 100 != U2F;
-    printf("coverage: op x rm %zu/90, op x class(a) x class(b) %zu/1600\n", cov_rm.size(), cls);
-    if (cov_rm.size() != 90 || cls != 1600) { printf("FAIL coverage hole\n"); errors++; }
+  if (random_mode && count >= 3000000 && !errors) {
+    size_t rms = 0, two = 0, three = 0;
+    for (bool c : cov_rm) rms += c;
+    for (int i = 0; i < NUM_OPS * 1000; i++) {
+      int op = i / 1000;
+      if (op != I2F && op != U2F) (is_fma(op) ? three : two) += cov_class[i];
+    }
+    printf("coverage: op x rm %zu/110, classes of a x b %zu/1600, fused a x b x c %zu/4000\n", rms, two, three);
+    if (rms != 110 || two != 1600 || three != 4000) { printf("FAIL coverage hole\n"); errors++; }
   }
   if (checked == 0) { printf("FAIL nothing was checked\n"); errors++; }
   if (latency_mode)

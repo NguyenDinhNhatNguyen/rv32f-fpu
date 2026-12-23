@@ -2,16 +2,16 @@
 // it, with everything shifted out on the right ORed into rest_o[0].
 `default_nettype none
 module fpu_norm_shift (
-  input  wire logic [47:0] mag_i,
-  input  wire logic        right_i,
-  input  wire logic [5:0]  amount_i,
-  output      logic [22:0] frac_o,
-  output      logic [23:0] rest_o
+  input  wire logic [fpu_pkg::MAG_W-1:0]  mag_i,
+  input  wire logic                       right_i,
+  input  wire logic [6:0]                 amount_i,
+  output      logic [22:0]                frac_o,
+  output      logic [fpu_pkg::MAG_W-25:0] rest_o
 );
-  logic [47:0] lost;
-  logic        unused_hidden;  // implied by the exponent field
+  logic [fpu_pkg::MAG_W-1:0] lost;
+  logic                      unused_hidden;  // implied by the exponent field
 
-  assign lost = mag_i & ~(48'hffff_ffff_ffff << amount_i);
+  assign lost = mag_i & ~({fpu_pkg::MAG_W{1'b1}} << amount_i);
 
   always_comb begin
     if (right_i) begin

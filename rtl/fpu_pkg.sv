@@ -19,7 +19,11 @@ package fpu_pkg;
     OP_I2F   = 5'd14,  // FCVT.S.W
     OP_U2F   = 5'd15,  // FCVT.S.WU
     OP_DIV   = 5'd16,
-    OP_SQRT  = 5'd17
+    OP_SQRT  = 5'd17,
+    OP_MADD  = 5'd18,  //   a*b + c
+    OP_MSUB  = 5'd19,  //   a*b - c
+    OP_NMSUB = 5'd20,  // -(a*b) + c
+    OP_NMADD = 5'd21   // -(a*b) - c
   } op_e;
 
   // Same encoding as the rm field of the instruction. The core resolves DYN (3'b111)
@@ -38,6 +42,11 @@ package fpu_pkg;
     logic uf;
     logic nx;
   } flags_t;
+
+  // Width of the unrounded magnitude: 24 addend bits, 2 empty bits, 48 product bits, and 3 bits
+  // below the product. The 3 bits keep a guard and a sticky bit when a subnormal factor leaves
+  // the product with only 24 significant bits.
+  localparam int MAG_W = 77;
 
   localparam logic [31:0] CANONICAL_NAN = 32'h7fc0_0000;
 

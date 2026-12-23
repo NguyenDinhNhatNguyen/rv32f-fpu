@@ -1,5 +1,5 @@
-// Results that need no rounding: sign injection, min/max, compare, classify, and the
-// special operands of add, sub, mul, div and sqrt. hit_o = 0 means the arithmetic path decides.
+// Results that need no rounding: sign injection, min/max, compare, classify, and the special
+// operands of div and sqrt. hit_o = 0 means another path decides.
 `default_nettype none
 module fpu_direct (
   input  wire fpu_pkg::op_e    op_i,
@@ -15,12 +15,10 @@ module fpu_direct (
   logic any_nan, any_snan, both_zero;
   logic lt_total;   // a < b with -0 < +0, meaningless for NaN
   logic lt, eq;
-  logic b_sign_eff;
 
   assign any_nan    = a_nan_i || b_nan_i;
   assign any_snan   = a_snan_i || b_snan_i;
   assign both_zero  = a_zero_i && b_zero_i;
-  assign b_sign_eff = b_i[31] ^ (op_i == fpu_pkg::OP_SUB);
 
   always_comb begin
     if (a_i[31] != b_i[31]) lt_total = a_i[31];
@@ -36,34 +34,6 @@ module fpu_direct (
     nv_o     = 1'b0;
     dz_o     = 1'b0;
     case (op_i)
-      fpu_pkg::OP_ADD, fpu_pkg::OP_SUB: begin
-        if (any_nan) begin
-          result_o = fpu_pkg::CANONICAL_NAN;
-          nv_o     = any_snan;
-        end else if (a_inf_i && b_inf_i && a_i[31] != b_sign_eff) begin
-          result_o = fpu_pkg::CANONICAL_NAN;
-          nv_o     = 1'b1;
-        end else if (a_inf_i) begin
-          result_o = a_i;
-        end else if (b_inf_i) begin
-          result_o = {b_sign_eff, b_i[30:0]};
-        end else begin
-          hit_o = 1'b0;
-        end
-      end
-      fpu_pkg::OP_MUL: begin
-        if (any_nan) begin
-          result_o = fpu_pkg::CANONICAL_NAN;
-          nv_o     = any_snan;
-        end else if ((a_inf_i && b_zero_i) || (a_zero_i && b_inf_i)) begin
-          result_o = fpu_pkg::CANONICAL_NAN;
-          nv_o     = 1'b1;
-        end else if (a_inf_i || b_inf_i) begin
-          result_o = {a_i[31] ^ b_i[31], 8'hff, 23'd0};
-        end else begin
-          hit_o = 1'b0;
-        end
-      end
       fpu_pkg::OP_DIV: begin
         if (any_nan) begin
           result_o = fpu_pkg::CANONICAL_NAN;

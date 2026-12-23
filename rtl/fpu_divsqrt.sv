@@ -1,7 +1,7 @@
 // Iterative divide and square root, one result bit per cycle.
 //
 // Operands are finite and non-zero, and sqrt operands are positive: fpu_direct takes every other
-// case. The result leaves as an unrounded 48-bit magnitude in the format of fpu_norm_ctrl, with
+// case. The result leaves as an unrounded 48-bit magnitude, bit 46 weighing 2^(exp_o - 127), with
 // the remainder folded into bit 0 as sticky.
 //
 // Hold req_i and the operands until done_o, then pulse ack_i.
