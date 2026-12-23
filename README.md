@@ -1,5 +1,7 @@
 # rv32f-fpu
 
+[![ci](https://github.com/NguyenDinhNhatNguyen/rv32f-fpu/actions/workflows/ci.yml/badge.svg)](https://github.com/NguyenDinhNhatNguyen/rv32f-fpu/actions/workflows/ci.yml)
+
 Single-precision floating-point unit for RISC-V, in SystemVerilog. It is checked against Berkeley SoftFloat and TestFloat with open-source tools only.
 
 It covers every computational instruction of the F extension. Loads, stores, `fmv`, the register file and the `fcsr` register belong to the core and are not here.
@@ -49,7 +51,20 @@ There is one arithmetic path, `a*b + c`, 77 bits wide and rounded once. Add and 
 | `rtl/fpu_norm_ctrl.sv`, `rtl/fpu_norm_shift.sv` | normalisation |
 | `rtl/fpu_classify.sv`, `rtl/fpu_pkg.sv` | operand fields, shared types |
 
-The core must resolve the dynamic rounding mode (`rm` = 111) from `frm`, and trap on the reserved values, before issuing.
+## Interface
+
+| Port | Meaning |
+|---|---|
+| `clk_i`, `rst_ni` | clock, asynchronous active-low reset |
+| `valid_i`, `ready_o` | a request is taken on a clock edge where both are 1 |
+| `op_i` | operation, `fpu_pkg::op_e` |
+| `rm_i` | rounding mode, same encoding as the instruction field |
+| `a_i`, `b_i`, `c_i` | `rs1`, `rs2`, `rs3`. Only the fused operations use `c_i` |
+| `tag_i`, `tag_o` | returned with the result, `TAG_W` bits (default 5) |
+| `valid_o`, `ready_i` | a result is taken on a clock edge where both are 1 |
+| `result_o`, `flags_o` | result, and flags in `fflags` order (NV DZ OF UF NX) |
+
+There is no input to cancel an operation in flight. The core must resolve the dynamic rounding mode (`rm` = 111) from `frm`, and trap on the reserved values, before issuing.
 
 ## Verification
 
@@ -62,8 +77,8 @@ The core must resolve the dynamic rounding mode (`rm` = 111) from `frm`, and tra
 | Bug injection | `make bugs` | 35 of 35 bugs caught |
 
 - The 65 TestFloat runs are 13 operations in 5 rounding modes. `fmadd.s` stays at level 1 in the full run, because level 2 has far too many three-operand vectors. TestFloat has no vectors for min/max, sign injection and `fclass`. The random test checks those against a small model in `tb/tb_fpu.cpp`, and the other three fused operations against SoftFloat.
-- Every test stalls input and output at random and checks result, flags, tag, order, and that a stalled output stays stable.
-- The random test fails if it misses any operation and rounding mode pair, any pair of operand classes, or any triple for the fused operations.
+- Every test except `make latency` stalls input and output at random and checks result, flags, tag, order, and that a stalled output stays stable.
+- The random test fails if it misses any operation and rounding mode pair, any pair of operand classes, or any triple of classes for the fused operations.
 - `scripts/bug_injection.py` puts one bug at a time into a copy of the RTL and expects the random test to fail.
 
 Not done: formal proof, exhaustive tests of the conversions, gate-level simulation, and a run on a real board.
