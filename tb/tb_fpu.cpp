@@ -1,0 +1,278 @@
+// Self-checking testbench for rv32f_fpu.
+//
+//   tb_fpu vec <op> <rm> [seed]   vectors from testfloat_gen on stdin
+//   tb_fpu rand <count> [seed]    random mix of all operations, SoftFloat as reference
+//
+// Both modes stall input and output at random and check result, flags, tag, order, and that a
+// stalled output does not change.
+#include "Vrv32f_fpu.h"
+#include "verilated.h"
+extern "C" {
+#include "softfloat.h"
+}
+#include <cinttypes>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <deque>
+#include <random>
+#include <set>
+#include <string>
+
+enum Op { ADD, SUB, MUL, SGNJ, SGNJN, SGNJX, MIN, MAX, EQ, LT, LE, CLASS, F2I, F2U, I2F, U2F, NUM_OPS };
+static const char *op_name[NUM_OPS] = {"add", "sub", "mul", "sgnj", "sgnjn", "sgnjx", "min", "max",
+                                       "eq",  "lt",  "le",  "class", "f2i", "f2u", "i2f", "u2f"};
+static const char *rm_name[5] = {"rne", "rtz", "rdn", "rup", "rmm"};
+static const uint_fast8_t sf_rm[5] = {softfloat_round_near_even, softfloat_round_minMag, softfloat_round_min,
+                                      softfloat_round_max, softfloat_round_near_maxMag};
+
+struct Item {
+  int op, rm;
+  uint32_t a, b, res;
+  uint8_t flags, tag;
+};
+
+static bool is_nan(uint32_t x) { return (x & 0x7fffffff) > 0x7f800000; }
+static bool is_snan(uint32_t x) { return is_nan(x) && !(x & 0x400000); }
+
+// Operand classes in FCLASS order: bit position in the FCLASS result.
+static int fclass(uint32_t x) {
+  bool s = x >> 31;
+  uint32_t e = (x >> 23) & 0xff, f = x & 0x7fffff;
+  if (is_nan(x)) return is_snan(x) ? 8 : 9;
+  if (e == 255) return s ? 0 : 7;
+  if (e) return s ? 1 : 6;
+  if (f) return s ? 2 : 5;
+  return s ? 3 : 4;
+}
+
+static void reference(Item &t) {
+  softfloat_roundingMode = sf_rm[t.rm];
+  softfloat_detectTininess = softfloat_tininess_afterRounding;
+  softfloat_exceptionFlags = 0;
+  float32_t a{t.a}, b{t.b};
+  switch (t.op) {
+    case ADD: t.res = f32_add(a, b).v; break;
+    case SUB: t.res = f32_sub(a, b).v; break;
+    case MUL: t.res = f32_mul(a, b).v; break;
+    case SGNJ: t.res = (t.a & 0x7fffffff) | (t.b & 0x80000000); break;
+    case SGNJN: t.res = (t.a & 0x7fffffff) | (~t.b & 0x80000000); break;
+    case SGNJX: t.res = t.a ^ (t.b & 0x80000000); break;
+    case MIN:
+    case MAX: {
+      bool less = f32_lt_quiet(a, b) || (f32_eq(a, b) && (t.a >> 31));  // -0 below +0
+      softfloat_exceptionFlags = (is_snan(t.a) || is_snan(t.b)) ? 16 : 0;
+      if (is_nan(t.a) && is_nan(t.b)) t.res = 0x7fc00000;
+      else if (is_nan(t.a)) t.res = t.b;
+      else if (is_nan(t.b)) t.res = t.a;
+      else t.res = (less == (t.op == MIN)) ? t.a : t.b;
+      break;
+    }
+    case EQ: t.res = f32_eq(a, b); break;
+    case LT: t.res = f32_lt(a, b); break;
+    case LE: t.res = f32_le(a, b); break;
+    case CLASS: t.res = 1u << fclass(t.a); break;
+    case F2I: t.res = (uint32_t)f32_to_i32(a, sf_rm[t.rm], true); break;
+    case F2U: t.res = (uint32_t)f32_to_ui32(a, sf_rm[t.rm], true); break;
+    case I2F: t.res = i32_to_f32((int32_t)t.a).v; break;
+    case U2F: t.res = ui32_to_f32(t.a).v; break;
+  }
+  t.flags = softfloat_exceptionFlags;
+}
+
+static std::mt19937 rng;
+
+static uint32_t rand_float() {
+  static const uint32_t corner[] = {0x00000000, 0x00000001, 0x007fffff, 0x00800000, 0x00800001, 0x3effffff,
+                                    0x3f000000, 0x3f7fffff, 0x3f800000, 0x3f800001, 0x4effffff, 0x4f000000,
+                                    0x4f7fffff, 0x4f800000, 0x7f7fffff, 0x7f800000, 0x7f800001, 0x7fc00000};
+  uint32_t r = rng(), s = rng() & 0x80000000;
+  switch (rng() % 8) {
+    case 0: return s | corner[r % (sizeof corner / sizeof *corner)];
+    case 1: return s | (r & 0x7fffff);                                   // subnormal
+    case 2: return s | ((120 + r % 45) << 23) | (rng() & 0x7fffff);      // around the integer range
+    case 3: return s | ((r % 255) << 23) | ((0x7fffff << (rng() % 24)) & 0x7fffff);  // runs of ones
+    case 4: return s | ((r & 1) ? 0x7f800000 : 0) | (rng() & 0x7fffff);  // NaN or subnormal
+    default: return s | (r & 0x7fffffff);
+  }
+}
+
+// A value of a given FCLASS class.
+static uint32_t rand_of_class(int c) {
+  uint32_t f = 1 + rng() % 0x3fffff;  // non-zero, quiet bit clear
+  uint32_t e = 1 + rng() % 254;
+  static const uint32_t sign[10] = {1, 1, 1, 1, 0, 0, 0, 0, 0, 0};
+  uint32_t s = (c >= 8 ? rng() & 1 : sign[c]) << 31;
+  switch (c) {
+    case 0: case 7: return s | 0x7f800000;
+    case 1: case 6: return s | (e << 23) | f;
+    case 2: case 5: return s | f;
+    case 3: case 4: return s;
+    case 8: return s | 0x7f800000 | f;
+    default: return s | 0x7fc00000 | f;
+  }
+}
+
+static Item random_item() {
+  Item t{};
+  t.op = rng() % NUM_OPS;
+  t.rm = rng() % 5;
+  t.a = rand_float();
+  t.b = rand_float();
+  uint32_t near = rng() % 8;
+  if (near == 0) t.b = t.a ^ (rng() & 0x80000003);  // cancellation
+  if (near == 1 && t.op == MUL) {                   // product close to the subnormal boundary
+    uint32_t ea = 1 + rng() % 126;
+    t.a = (t.a & 0x807fffff) | (ea << 23);
+    t.b = (t.b & 0x807fffff) | ((127 - ea + rng() % 3) << 23);
+  }
+  if (near == 2) {  // every pair of classes equally often
+    t.a = rand_of_class(rng() % 10);
+    t.b = rand_of_class(rng() % 10);
+  }
+  if (t.op == I2F || t.op == U2F) t.a = (rng() & 1) ? rng() >> (rng() % 32) : -(rng() >> (rng() % 32));
+  reference(t);
+  return t;
+}
+
+static int vec_op = -1, vec_rm = 0;
+
+static bool read_vector(Item &t) {
+  char line[128];
+  if (!fgets(line, sizeof line, stdin)) return false;
+  t = Item{};
+  t.op = vec_op;
+  t.rm = vec_rm;
+  unsigned flags;
+  bool unary = vec_op == F2I || vec_op == F2U || vec_op == I2F || vec_op == U2F;
+  int n = unary ? sscanf(line, "%x %x %x", &t.a, &t.res, &flags)
+                : sscanf(line, "%x %x %x %x", &t.a, &t.b, &t.res, &flags);
+  if (n != (unary ? 3 : 4)) {
+    fprintf(stderr, "bad vector: %s", line);
+    exit(2);
+  }
+  t.flags = flags;
+  return true;
+}
+
+int main(int argc, char **argv) {
+  uint64_t count = 0;
+  bool random_mode = argc >= 3 && !strcmp(argv[1], "rand");
+  if (random_mode) {
+    count = strtoull(argv[2], nullptr, 0);
+    rng.seed(argc > 3 ? atoi(argv[3]) : 1);
+  } else if (argc >= 4 && !strcmp(argv[1], "vec")) {
+    for (int i = 0; i < NUM_OPS; i++) if (!strcmp(argv[2], op_name[i])) vec_op = i;
+    vec_rm = -1;
+    for (int i = 0; i < 5; i++) if (!strcmp(argv[3], rm_name[i])) vec_rm = i;
+    if (vec_op < 0 || vec_rm < 0) { fprintf(stderr, "unknown op or rounding mode\n"); return 2; }
+    rng.seed(argc > 4 ? atoi(argv[4]) : 1);
+  } else {
+    fprintf(stderr, "usage: tb_fpu vec <op> <rm> [seed] | rand <count> [seed]\n");
+    return 2;
+  }
+
+  Vrv32f_fpu dut;
+  dut.clk_i = 0;
+  dut.rst_ni = 0;
+  dut.valid_i = 0;
+  dut.ready_i = 0;
+  dut.eval();
+  dut.clk_i = 1;
+  dut.eval();
+  dut.clk_i = 0;
+  dut.rst_ni = 1;
+  dut.eval();
+
+  std::deque<Item> queue;
+  std::set<int> cov_rm, cov_class;
+  Item next{};
+  bool have = false, done = false, stalled = false;
+  uint32_t held_res = 0, held_flags = 0, held_tag = 0;
+  uint64_t sent = 0, checked = 0, errors = 0, idle = 0;
+  uint8_t tag = 0;
+  int in_rate = 8, out_rate = 8;
+
+  while (!(done && queue.empty()) && errors < 10) {
+    if (!have && !done) {
+      if (random_mode ? sent < count : true) {
+        if (random_mode) { next = random_item(); have = true; }
+        else have = read_vector(next);
+      }
+      if (!have) done = true;
+      else next.tag = tag++ & 31;
+    }
+    if (rng() % 256 == 0) {  // change the traffic pattern now and then, 8 = never stall
+      in_rate = 1 + rng() % 8;
+      out_rate = 1 + rng() % 8;
+    }
+    // Once valid is high it stays high until the transfer.
+    if (!dut.valid_i) dut.valid_i = have && (int)(rng() % 8) < in_rate;
+    dut.op_i = next.op;
+    dut.rm_i = next.rm;
+    dut.a_i = next.a;
+    dut.b_i = next.b;
+    dut.tag_i = next.tag;
+    dut.ready_i = (int)(rng() % 8) < out_rate;
+    dut.eval();
+
+    if (stalled && (!dut.valid_o || dut.result_o != held_res || dut.flags_o != held_flags || dut.tag_o != held_tag)) {
+      printf("FAIL output changed while stalled\n");
+      errors++;
+    }
+    stalled = dut.valid_o && !dut.ready_i;
+    held_res = dut.result_o;
+    held_flags = dut.flags_o;
+    held_tag = dut.tag_o;
+
+    if (dut.valid_o && dut.ready_i) {
+      idle = 0;
+      if (queue.empty()) {
+        printf("FAIL result without a request\n");
+        errors++;
+      } else {
+        Item t = queue.front();
+        queue.pop_front();
+        checked++;
+        if (dut.result_o != t.res || dut.flags_o != t.flags || dut.tag_o != t.tag) {
+          printf("FAIL %s.%s a=%08x b=%08x got %08x/%02x tag %d, expected %08x/%02x tag %d\n", op_name[t.op],
+                 rm_name[t.rm], t.a, t.b, dut.result_o, dut.flags_o, dut.tag_o, t.res, t.flags, t.tag);
+          errors++;
+        }
+      }
+    } else if (++idle > 1000) {
+      printf("FAIL no result for 1000 cycles\n");
+      errors++;
+      break;
+    }
+
+    bool fire = dut.valid_i && dut.ready_o;
+    if (fire) {
+      queue.push_back(next);
+      cov_rm.insert(next.op * 5 + next.rm);
+      cov_class.insert(next.op * 100 + fclass(next.a) * 10 + fclass(next.b));
+      sent++;
+      have = false;
+    }
+    dut.clk_i = 1;
+    dut.eval();
+    dut.clk_i = 0;
+    if (fire) dut.valid_i = 0;
+    dut.eval();
+  }
+
+  // Every operation with every rounding mode, and every pair of operand classes. Integer
+  // sources (i2f, u2f) have no operand classes.
+  if (random_mode && count >= 100000 && !errors) {
+    size_t cls = 0;
+    for (int c : cov_class) cls += c / 100 < I2F;
+    printf("coverage: op x rm %zu/80, op x class(a) x class(b) %zu/1400\n", cov_rm.size(), cls);
+    if (cov_rm.size() != 80 || cls != 1400) { printf("FAIL coverage hole\n"); errors++; }
+  }
+  if (checked == 0) { printf("FAIL nothing was checked\n"); errors++; }
+  std::string name = random_mode ? "rand" : std::string(op_name[vec_op]) + "." + rm_name[vec_rm];
+  printf("%s %-10s %" PRIu64 " checked\n", errors ? "FAIL" : "PASS", name.c_str(), checked);
+  dut.final();
+  return errors ? 1 : 0;
+}
