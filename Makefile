@@ -5,7 +5,7 @@ WARN    ?= -Wall
 COUNT   ?= 20000000
 SEED    ?= 1
 
-RTL := $(addprefix $(RTL_DIR)/,fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_norm_ctrl.sv fpu_norm_shift.sv fpu_divsqrt.sv rv32f_fpu.sv)
+RTL := $(addprefix $(RTL_DIR)/,fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_fma_special.sv fpu_norm_ctrl.sv fpu_norm_shift.sv fpu_divsqrt.sv rv32f_fpu.sv)
 SF  := $(CURDIR)/build/berkeley/berkeley-softfloat-3
 SFLIB := $(SF)/build/Linux-x86_64-GCC/softfloat.a
 
