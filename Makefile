@@ -9,7 +9,7 @@ RTL := $(addprefix $(RTL_DIR)/,fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_norm
 SF  := $(CURDIR)/build/berkeley/berkeley-softfloat-3
 SFLIB := $(SF)/build/Linux-x86_64-GCC/softfloat.a
 
-.PHONY: all lint test testfloat testfloat-full rand clean
+.PHONY: all lint test testfloat testfloat-full rand bugs clean
 all: lint test
 
 lint:
@@ -25,6 +25,9 @@ testfloat-full: $(TB)   ## TestFloat level 2, several minutes
 
 rand: $(TB)             ## random mix of all operations against SoftFloat
 	$(TB) rand $(COUNT) $(SEED)
+
+bugs: $(TB)             ## bug injection
+	python3 scripts/bug_injection.py
 
 $(SFLIB):
 	scripts/get_berkeley.sh
