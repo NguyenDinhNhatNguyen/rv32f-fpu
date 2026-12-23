@@ -1,6 +1,7 @@
-// RV32F execution unit without divide, square root and fused multiply-add.
+// RV32F execution unit without fused multiply-add.
 //
-// Five pipeline stages, one operation per cycle, results in order, valid/ready on both sides:
+// Five pipeline stages, results in order, valid/ready on both sides. One operation per cycle,
+// except that divide and square root wait in S1 for the iterative unit and hold back what follows:
 //   S1 classify operands, align the smaller addend, resolve cases that need no rounding
 //   S2 add / multiply / shift for float-to-integer
 //   S3 count leading zeros, choose the shift
@@ -31,12 +32,13 @@ module rv32f_fpu #(
   // ---------------------------------------------------------------- pipeline control
   logic v1_q, v2_q, v3_q, v4_q, v5_q;
   logic en1, en2, en3, en4, en5;
+  logic s1_done;  // low while a divide or square root is running
 
   assign en5     = !v5_q || ready_i;
   assign en4     = !v4_q || en5;
   assign en3     = !v3_q || en4;
   assign en2     = !v2_q || en3;
-  assign en1     = !v1_q || en2;
+  assign en1     = !v1_q || (en2 && s1_done);
   assign ready_o = en1;
   assign valid_o = v5_q;
 
@@ -49,7 +51,7 @@ module rv32f_fpu #(
       v5_q <= 1'b0;
     end else begin
       if (en1) v1_q <= valid_i;
-      if (en2) v2_q <= v1_q;
+      if (en2) v2_q <= v1_q && s1_done;
       if (en3) v3_q <= v2_q;
       if (en4) v4_q <= v3_q;
       if (en5) v5_q <= v4_q;
@@ -72,17 +74,17 @@ module rv32f_fpu #(
     .zero_o(b_zero), .sub_o(unused_b_sub), .inf_o(b_inf), .nan_o(b_nan), .snan_o(b_snan)
   );
 
-  logic        dir_hit, dir_nv;
+  logic        dir_hit, dir_nv, dir_dz;
   logic [31:0] dir_result;
 
   fpu_direct u_direct (
     .op_i, .a_i, .b_i,
     .a_zero_i(a_zero), .a_sub_i(a_sub), .a_inf_i(a_inf), .a_nan_i(a_nan), .a_snan_i(a_snan),
     .b_zero_i(b_zero), .b_inf_i(b_inf), .b_nan_i(b_nan), .b_snan_i(b_snan),
-    .hit_o(dir_hit), .result_o(dir_result), .nv_o(dir_nv)
+    .hit_o(dir_hit), .result_o(dir_result), .nv_o(dir_nv), .dz_o(dir_dz)
   );
 
-  logic        is_mul, is_f2x, is_x2f;
+  logic        is_mul, is_f2x, is_x2f, is_div, is_sqrt, is_add;
   logic        swap, b_sign_eff, eff_sub, int_neg;
   logic [7:0]  exp_diff;
   logic [4:0]  align_sh;
@@ -92,6 +94,10 @@ module rv32f_fpu #(
   assign is_mul = op_i == fpu_pkg::OP_MUL;
   assign is_f2x = op_i == fpu_pkg::OP_F2I || op_i == fpu_pkg::OP_F2U;
   assign is_x2f = op_i == fpu_pkg::OP_I2F || op_i == fpu_pkg::OP_U2F;
+
+  assign is_div  = op_i == fpu_pkg::OP_DIV;
+  assign is_sqrt = op_i == fpu_pkg::OP_SQRT;
+  assign is_add  = op_i == fpu_pkg::OP_ADD || op_i == fpu_pkg::OP_SUB;
 
   assign b_sign_eff = b_sign ^ (op_i == fpu_pkg::OP_SUB);
   assign eff_sub    = a_sign ^ b_sign_eff;
@@ -108,6 +114,7 @@ module rv32f_fpu #(
   assign int_neg = op_i == fpu_pkg::OP_I2F && a_i[31];
 
   logic              dir1_q, nv1_q, sign1_q, sub1_q, mul1_q, f2x1_q, x2f1_q, uns1_q;
+  logic              dz1_q, iter1_q, sqrt1_q;
   logic [2:0]        rm1_q;
   logic [31:0]       x1_q;     // direct result, integer magnitude, or multiplicand/larger addend
   logic [26:0]       y1_q;     // multiplier or aligned smaller addend
@@ -119,6 +126,9 @@ module rv32f_fpu #(
     if (en1 && valid_i) begin
       dir1_q <= dir_hit;
       nv1_q  <= dir_nv;
+      dz1_q  <= dir_dz;
+      iter1_q <= (is_div || is_sqrt) && !dir_hit;
+      sqrt1_q <= is_sqrt;
       rm1_q  <= rm_i;
       tag1_q <= tag_i;
       mul1_q <= is_mul;
@@ -126,26 +136,40 @@ module rv32f_fpu #(
       x2f1_q <= is_x2f;
       uns1_q <= op_i == fpu_pkg::OP_F2U;
       nan1_q <= a_nan;
-      sub1_q <= eff_sub && (op_i == fpu_pkg::OP_ADD || op_i == fpu_pkg::OP_SUB);
-      y1_q   <= is_mul ? {3'b000, b_sig} : {small_shifted[26:1], small_shifted[0] | (|small_lost)};
+      sub1_q <= eff_sub && is_add;
+      y1_q   <= (is_mul || is_div) ? {3'b000, b_sig} : {small_shifted[26:1], small_shifted[0] | (|small_lost)};
 
       if (dir_hit)     x1_q <= dir_result;
       else if (is_x2f) x1_q <= int_neg ? -a_i : a_i;
-      else             x1_q <= {8'd0, (swap && !is_mul && !is_f2x) ? b_sig : a_sig};
+      else             x1_q <= {8'd0, (swap && is_add) ? b_sig : a_sig};
 
-      if (is_mul)      sign1_q <= a_sign ^ b_sign;
+      if (is_mul || is_div) sign1_q <= a_sign ^ b_sign;
       else if (is_x2f) sign1_q <= int_neg;
-      else if (is_f2x) sign1_q <= a_sign;
+      else if (is_f2x || is_sqrt) sign1_q <= a_sign;
       else             sign1_q <= swap ? b_sign_eff : a_sign;
 
       if (is_mul)      exp1_q <= signed'({3'd0, a_exp}) + signed'({3'd0, b_exp}) - 11'sd127;
       else if (is_x2f) exp1_q <= 11'sd157;  // bit 31 of the integer lands on bit 47 of the magnitude
       else if (is_f2x) exp1_q <= 11'sd158 - signed'({3'd0, a_exp});  // right shift that leaves the integer part
+      else if (is_div) exp1_q <= signed'({3'd0, a_exp}) - signed'({3'd0, b_exp}) + 11'sd127;
+      else if (is_sqrt) exp1_q <= signed'({3'd0, a_exp});
       else             exp1_q <= signed'({3'd0, swap ? b_exp : a_exp});
     end
   end
 
   // ---------------------------------------------------------------- S2
+  logic               iter_done;
+  logic        [47:0] iter_mag;
+  logic signed [10:0] iter_exp;
+
+  fpu_divsqrt u_divsqrt (
+    .clk_i, .rst_ni,
+    .req_i(v1_q && iter1_q), .ack_i(en2), .sqrt_i(sqrt1_q),
+    .a_i(x1_q[23:0]), .b_i(y1_q[23:0]), .exp_i(exp1_q),
+    .done_o(iter_done), .mag_o(iter_mag), .exp_o(iter_exp)
+  );
+  assign s1_done = !iter1_q || iter_done;
+
   logic [47:0] product;
   logic [27:0] sum;
   logic [47:0] mag2_d;
@@ -170,29 +194,31 @@ module rv32f_fpu #(
 
   always_comb begin
     if (dir1_q)      mag2_d = {16'd0, x1_q};
+    else if (iter1_q) mag2_d = iter_mag;
     else if (f2x1_q) mag2_d = {f2x_shifted[63:17], (|f2x_shifted[16:0]) | f2x_lost};
     else if (mul1_q) mag2_d = product;
     else if (x2f1_q) mag2_d = {x1_q, 16'd0};
     else             mag2_d = {sum, 20'd0};
   end
 
-  logic               dir2_q, nv2_q, sign2_q, f2x2_q, uns2_q, nan2_q, big2_q;
+  logic               dir2_q, nv2_q, dz2_q, sign2_q, f2x2_q, uns2_q, nan2_q, big2_q;
   logic [2:0]         rm2_q;
   logic [47:0]        mag2_q;
   logic signed [10:0] exp2_q;
   logic [TAG_W-1:0]   tag2_q;
 
   always_ff @(posedge clk_i) begin
-    if (en2 && v1_q) begin
+    if (en2 && v1_q && s1_done) begin
       dir2_q  <= dir1_q;
       nv2_q   <= nv1_q;
+      dz2_q   <= dz1_q;
       f2x2_q  <= f2x1_q;
       uns2_q  <= uns1_q;
       nan2_q  <= nan1_q;
       big2_q  <= f2x_big;
       rm2_q   <= rm1_q;
       tag2_q  <= tag1_q;
-      exp2_q  <= exp1_q;
+      exp2_q  <= iter1_q ? iter_exp : exp1_q;
       mag2_q  <= mag2_d;
       // x - x is +0, except -0 when rounding down.
       sign2_q <= (sub1_q && sum_zero) ? rm1_q == fpu_pkg::RDN : sign1_q;
@@ -208,7 +234,7 @@ module rv32f_fpu #(
     .mag_i(mag2_q), .exp_i(exp2_q), .right_o(norm_right), .amount_o(norm_amount), .exp_o(norm_exp)
   );
 
-  logic             dir3_q, nv3_q, sign3_q, f2x3_q, uns3_q, nan3_q, big3_q;
+  logic             dir3_q, nv3_q, dz3_q, sign3_q, f2x3_q, uns3_q, nan3_q, big3_q;
   logic             right3_q;
   logic [5:0]       amount3_q;
   logic [2:0]       rm3_q;
@@ -220,6 +246,7 @@ module rv32f_fpu #(
     if (en3 && v2_q) begin
       dir3_q    <= dir2_q;
       nv3_q     <= nv2_q;
+      dz3_q     <= dz2_q;
       sign3_q   <= sign2_q;
       f2x3_q    <= f2x2_q;
       uns3_q    <= uns2_q;
@@ -242,7 +269,7 @@ module rv32f_fpu #(
     .mag_i(mag3_q), .right_i(right3_q), .amount_i(amount3_q), .frac_o(norm_frac), .rest_o(norm_rest)
   );
 
-  logic             dir4_q, nv4_q, sign4_q, f2x4_q, uns4_q, nan4_q, big4_q;
+  logic             dir4_q, nv4_q, dz4_q, sign4_q, f2x4_q, uns4_q, nan4_q, big4_q;
   logic             guard4_q, sticky4_q;
   logic             sub4_q;                // exponent field is 0
   logic             below_g4_q, below4_q;  // guard and sticky one bit lower, for the underflow test
@@ -254,6 +281,7 @@ module rv32f_fpu #(
     if (en4 && v3_q) begin
       dir4_q  <= dir3_q;
       nv4_q   <= nv3_q;
+      dz4_q   <= dz3_q;
       sign4_q <= sign3_q;
       f2x4_q  <= f2x3_q;
       uns4_q  <= uns3_q;
@@ -322,6 +350,7 @@ module rv32f_fpu #(
     if (dir4_q) begin
       result_d   = base4_q[31:0];
       flags_d.nv = nv4_q;
+      flags_d.dz = dz4_q;
     end else if (f2x4_q) begin
       if (int_bad) begin
         flags_d.nv = 1'b1;

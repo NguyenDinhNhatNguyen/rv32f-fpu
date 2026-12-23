@@ -11,6 +11,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "bugs"
 TOP, DIR, CTRL, SHIFT = "rv32f_fpu.sv", "fpu_direct.sv", "fpu_norm_ctrl.sv", "fpu_norm_shift.sv"
+ITER = "fpu_divsqrt.sv"
 
 # name, file, original text (must occur exactly once), replacement
 BUGS = [
@@ -33,6 +34,14 @@ BUGS = [
     ("min_max_zero", DIR, "result_o = (lt_total ==", "result_o = (lt =="),
     ("eq_signaling", DIR, "result_o = {31'd0, eq};\n        nv_o     = any_snan", "result_o = {31'd0, eq};\n        nv_o     = any_nan"),
     ("inf_minus_inf", DIR, "a_i[31] != b_sign_eff)", "a_i[31] != b_i[31])"),
+    ("div_no_sticky", ITER, "{1'b0, res_q, 19'd0, rem_q != 27'd0}", "{1'b0, res_q, 20'd0}"),
+    ("sqrt_no_sticky", ITER, "{1'b0, res_q[25:0], 20'd0, rem_q != 27'd0}", "{1'b0, res_q[25:0], 21'd0}"),
+    ("div_one_bit_short", ITER, "count_q <= 5'd26;", "count_q <= 5'd25;"),
+    ("sqrt_parity", ITER, "exp_q[0] ?", "!exp_q[0] ?"),
+    ("div_subnormal_divisor", ITER, "exp_q <= exp_q + 11'sd1", "exp_q <= exp_q"),
+    ("div_not_waited", TOP, "v2_q <= v1_q && s1_done", "v2_q <= v1_q"),
+    ("div_by_zero_flag", DIR, "dz_o     = !a_inf_i", "dz_o     = 1'b1"),
+    ("sqrt_minus_zero", DIR, "result_o = a_i;  // sqrt(-0) = -0", "result_o = 32'd0;"),
     ("class_snan_qnan", DIR, "result_o[8] = a_snan_i", "result_o[8] = a_nan_i"),
 ]
 

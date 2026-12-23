@@ -1,23 +1,25 @@
 // Shared types for the RV32F unit.
 package fpu_pkg;
 
-  typedef enum logic [3:0] {
-    OP_ADD   = 4'd0,
-    OP_SUB   = 4'd1,
-    OP_MUL   = 4'd2,
-    OP_SGNJ  = 4'd3,
-    OP_SGNJN = 4'd4,
-    OP_SGNJX = 4'd5,
-    OP_MIN   = 4'd6,
-    OP_MAX   = 4'd7,
-    OP_EQ    = 4'd8,
-    OP_LT    = 4'd9,
-    OP_LE    = 4'd10,
-    OP_CLASS = 4'd11,
-    OP_F2I   = 4'd12,  // FCVT.W.S
-    OP_F2U   = 4'd13,  // FCVT.WU.S
-    OP_I2F   = 4'd14,  // FCVT.S.W
-    OP_U2F   = 4'd15   // FCVT.S.WU
+  typedef enum logic [4:0] {
+    OP_ADD   = 5'd0,
+    OP_SUB   = 5'd1,
+    OP_MUL   = 5'd2,
+    OP_SGNJ  = 5'd3,
+    OP_SGNJN = 5'd4,
+    OP_SGNJX = 5'd5,
+    OP_MIN   = 5'd6,
+    OP_MAX   = 5'd7,
+    OP_EQ    = 5'd8,
+    OP_LT    = 5'd9,
+    OP_LE    = 5'd10,
+    OP_CLASS = 5'd11,
+    OP_F2I   = 5'd12,  // FCVT.W.S
+    OP_F2U   = 5'd13,  // FCVT.WU.S
+    OP_I2F   = 5'd14,  // FCVT.S.W
+    OP_U2F   = 5'd15,  // FCVT.S.WU
+    OP_DIV   = 5'd16,
+    OP_SQRT  = 5'd17
   } op_e;
 
   // Same encoding as the rm field of the instruction. The core resolves DYN (3'b111)

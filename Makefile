@@ -5,11 +5,11 @@ WARN    ?= -Wall
 COUNT   ?= 20000000
 SEED    ?= 1
 
-RTL := $(addprefix $(RTL_DIR)/,fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_norm_ctrl.sv fpu_norm_shift.sv rv32f_fpu.sv)
+RTL := $(addprefix $(RTL_DIR)/,fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_norm_ctrl.sv fpu_norm_shift.sv fpu_divsqrt.sv rv32f_fpu.sv)
 SF  := $(CURDIR)/build/berkeley/berkeley-softfloat-3
 SFLIB := $(SF)/build/Linux-x86_64-GCC/softfloat.a
 
-.PHONY: all lint test testfloat testfloat-full rand bugs synth clean
+.PHONY: all lint test testfloat testfloat-full sqrt-all latency rand bugs synth clean
 all: lint test
 
 lint:
@@ -22,6 +22,12 @@ testfloat: $(TB)        ## TestFloat level 1, all rounding modes
 
 testfloat-full: $(TB)   ## TestFloat level 2, several minutes
 	scripts/testfloat.sh 2
+
+sqrt-all: $(TB)         ## every significand and exponent parity, all rounding modes
+	printf '%s\n' rne rtz rdn rup rmm | xargs -P $$(nproc) -I{} $(TB) sqrtall {}
+
+latency: $(TB)          ## measured cycles for each operation
+	$(TB) latency
 
 rand: $(TB)             ## random mix of all operations against SoftFloat
 	$(TB) rand $(COUNT) $(SEED)

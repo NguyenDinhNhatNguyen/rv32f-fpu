@@ -2,14 +2,17 @@
 //
 //   tb_fpu vec <op> <rm> [seed]   vectors from testfloat_gen on stdin
 //   tb_fpu rand <count> [seed]    random mix of all operations, SoftFloat as reference
+//   tb_fpu sqrtall <rm>           square root of every significand with both exponent parities
+//   tb_fpu latency                one operation at a time, prints the cycles each one takes
 //
-// Both modes stall input and output at random and check result, flags, tag, order, and that a
+// All modes but latency stall input and output at random and check result, flags, tag, order, and that a
 // stalled output does not change.
 #include "Vrv32f_fpu.h"
 #include "verilated.h"
 extern "C" {
 #include "softfloat.h"
 }
+#include <algorithm>
 #include <cinttypes>
 #include <cstdint>
 #include <cstdio>
@@ -20,9 +23,9 @@ extern "C" {
 #include <set>
 #include <string>
 
-enum Op { ADD, SUB, MUL, SGNJ, SGNJN, SGNJX, MIN, MAX, EQ, LT, LE, CLASS, F2I, F2U, I2F, U2F, NUM_OPS };
+enum Op { ADD, SUB, MUL, SGNJ, SGNJN, SGNJX, MIN, MAX, EQ, LT, LE, CLASS, F2I, F2U, I2F, U2F, DIV, SQRT, NUM_OPS };
 static const char *op_name[NUM_OPS] = {"add", "sub", "mul", "sgnj", "sgnjn", "sgnjx", "min", "max",
-                                       "eq",  "lt",  "le",  "class", "f2i", "f2u", "i2f", "u2f"};
+                                       "eq",  "lt",  "le",  "class", "f2i", "f2u", "i2f", "u2f", "div", "sqrt"};
 static const char *rm_name[5] = {"rne", "rtz", "rdn", "rup", "rmm"};
 static const uint_fast8_t sf_rm[5] = {softfloat_round_near_even, softfloat_round_minMag, softfloat_round_min,
                                       softfloat_round_max, softfloat_round_near_maxMag};
@@ -56,6 +59,8 @@ static void reference(Item &t) {
     case ADD: t.res = f32_add(a, b).v; break;
     case SUB: t.res = f32_sub(a, b).v; break;
     case MUL: t.res = f32_mul(a, b).v; break;
+    case DIV: t.res = f32_div(a, b).v; break;
+    case SQRT: t.res = f32_sqrt(a).v; break;
     case SGNJ: t.res = (t.a & 0x7fffffff) | (t.b & 0x80000000); break;
     case SGNJN: t.res = (t.a & 0x7fffffff) | (~t.b & 0x80000000); break;
     case SGNJX: t.res = t.a ^ (t.b & 0x80000000); break;
@@ -145,7 +150,7 @@ static bool read_vector(Item &t) {
   t.op = vec_op;
   t.rm = vec_rm;
   unsigned flags;
-  bool unary = vec_op == F2I || vec_op == F2U || vec_op == I2F || vec_op == U2F;
+  bool unary = vec_op == F2I || vec_op == F2U || vec_op == I2F || vec_op == U2F || vec_op == SQRT;
   int n = unary ? sscanf(line, "%x %x %x", &t.a, &t.res, &flags)
                 : sscanf(line, "%x %x %x %x", &t.a, &t.b, &t.res, &flags);
   if (n != (unary ? 3 : 4)) {
@@ -158,10 +163,21 @@ static bool read_vector(Item &t) {
 
 int main(int argc, char **argv) {
   uint64_t count = 0;
+  bool latency_mode = false, sqrt_mode = false;
   bool random_mode = argc >= 3 && !strcmp(argv[1], "rand");
   if (random_mode) {
     count = strtoull(argv[2], nullptr, 0);
     rng.seed(argc > 3 ? atoi(argv[3]) : 1);
+  } else if (argc >= 2 && !strcmp(argv[1], "latency")) {
+    random_mode = latency_mode = true;
+    count = 1000000;
+  } else if (argc >= 3 && !strcmp(argv[1], "sqrtall")) {
+    sqrt_mode = true;
+    count = 1u << 24;
+    vec_op = SQRT;
+    vec_rm = -1;
+    for (int i = 0; i < 5; i++) if (!strcmp(argv[2], rm_name[i])) vec_rm = i;
+    if (vec_rm < 0) { fprintf(stderr, "unknown rounding mode\n"); return 2; }
   } else if (argc >= 4 && !strcmp(argv[1], "vec")) {
     for (int i = 0; i < NUM_OPS; i++) if (!strcmp(argv[2], op_name[i])) vec_op = i;
     vec_rm = -1;
@@ -169,7 +185,7 @@ int main(int argc, char **argv) {
     if (vec_op < 0 || vec_rm < 0) { fprintf(stderr, "unknown op or rounding mode\n"); return 2; }
     rng.seed(argc > 4 ? atoi(argv[4]) : 1);
   } else {
-    fprintf(stderr, "usage: tb_fpu vec <op> <rm> [seed] | rand <count> [seed]\n");
+    fprintf(stderr, "usage: tb_fpu vec <op> <rm> [seed] | rand <count> [seed] | sqrtall <rm> | latency\n");
     return 2;
   }
 
@@ -191,13 +207,23 @@ int main(int argc, char **argv) {
   bool have = false, done = false, stalled = false;
   uint32_t held_res = 0, held_flags = 0, held_tag = 0;
   uint64_t sent = 0, checked = 0, errors = 0, idle = 0;
+  uint64_t cycle = 0, fired_at = 0, lat_min[NUM_OPS], lat_max[NUM_OPS] = {};
+  std::fill(lat_min, lat_min + NUM_OPS, UINT64_MAX);
   uint8_t tag = 0;
   int in_rate = 8, out_rate = 8;
 
   while (!(done && queue.empty()) && errors < 10) {
     if (!have && !done) {
-      if (random_mode ? sent < count : true) {
+      if ((random_mode || sqrt_mode) ? sent < count : true) {
         if (random_mode) { next = random_item(); have = true; }
+        else if (sqrt_mode) {
+          next = Item{};
+          next.op = SQRT;
+          next.rm = vec_rm;
+          next.a = 0x3f800000 + (uint32_t)sent;  // [1, 4)
+          reference(next);
+          have = true;
+        }
         else have = read_vector(next);
       }
       if (!have) done = true;
@@ -207,8 +233,9 @@ int main(int argc, char **argv) {
       in_rate = 1 + rng() % 8;
       out_rate = 1 + rng() % 8;
     }
+    if (latency_mode) in_rate = out_rate = 8;
     // Once valid is high it stays high until the transfer.
-    if (!dut.valid_i) dut.valid_i = have && (int)(rng() % 8) < in_rate;
+    if (!dut.valid_i) dut.valid_i = have && !(latency_mode && !queue.empty()) && (int)(rng() % 8) < in_rate;
     dut.op_i = next.op;
     dut.rm_i = next.rm;
     dut.a_i = next.a;
@@ -235,6 +262,9 @@ int main(int argc, char **argv) {
         Item t = queue.front();
         queue.pop_front();
         checked++;
+        uint64_t took = cycle - fired_at;
+        if (took < lat_min[t.op]) lat_min[t.op] = took;
+        if (took > lat_max[t.op]) lat_max[t.op] = took;
         if (dut.result_o != t.res || dut.flags_o != t.flags || dut.tag_o != t.tag) {
           printf("FAIL %s.%s a=%08x b=%08x got %08x/%02x tag %d, expected %08x/%02x tag %d\n", op_name[t.op],
                  rm_name[t.rm], t.a, t.b, dut.result_o, dut.flags_o, dut.tag_o, t.res, t.flags, t.tag);
@@ -250,11 +280,13 @@ int main(int argc, char **argv) {
     bool fire = dut.valid_i && dut.ready_o;
     if (fire) {
       queue.push_back(next);
+      fired_at = cycle;
       cov_rm.insert(next.op * 5 + next.rm);
       cov_class.insert(next.op * 100 + fclass(next.a) * 10 + fclass(next.b));
       sent++;
       have = false;
     }
+    cycle++;
     dut.clk_i = 1;
     dut.eval();
     dut.clk_i = 0;
@@ -266,11 +298,13 @@ int main(int argc, char **argv) {
   // sources (i2f, u2f) have no operand classes.
   if (random_mode && count >= 100000 && !errors) {
     size_t cls = 0;
-    for (int c : cov_class) cls += c / 100 < I2F;
-    printf("coverage: op x rm %zu/80, op x class(a) x class(b) %zu/1400\n", cov_rm.size(), cls);
-    if (cov_rm.size() != 80 || cls != 1400) { printf("FAIL coverage hole\n"); errors++; }
+    for (int c : cov_class) cls += c / 100 != I2F && c / 100 != U2F;
+    printf("coverage: op x rm %zu/90, op x class(a) x class(b) %zu/1600\n", cov_rm.size(), cls);
+    if (cov_rm.size() != 90 || cls != 1600) { printf("FAIL coverage hole\n"); errors++; }
   }
   if (checked == 0) { printf("FAIL nothing was checked\n"); errors++; }
+  if (latency_mode)
+    for (int i = 0; i < NUM_OPS; i++) printf("latency %-6s %" PRIu64 " to %" PRIu64 " cycles\n", op_name[i], lat_min[i], lat_max[i]);
   std::string name = random_mode ? "rand" : std::string(op_name[vec_op]) + "." + rm_name[vec_rm];
   printf("%s %-10s %" PRIu64 " checked\n", errors ? "FAIL" : "PASS", name.c_str(), checked);
   dut.final();
