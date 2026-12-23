@@ -2,7 +2,7 @@
 `default_nettype none
 module synth_wrap (
   input  wire logic clk_i, rst_ni, valid_i, ready_i,
-  input  wire logic [3:0]  op_i,
+  input  wire logic [4:0]  op_i,
   input  wire logic [2:0]  rm_i,
   input  wire logic [31:0] a_i, b_i,
   input  wire logic [4:0]  tag_i,
@@ -11,7 +11,7 @@ module synth_wrap (
   output      logic [4:0]  flags_o, tag_o
 );
   logic        valid_q, ready_q, ready_d, valid_d;
-  logic [3:0]  op_q;
+  logic [4:0]  op_q;
   logic [2:0]  rm_q;
   logic [31:0] a_q, b_q, result_d;
   logic [4:0]  tag_q, flags_d, tag_d;

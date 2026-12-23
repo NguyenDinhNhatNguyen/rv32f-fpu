@@ -1,5 +1,5 @@
 // Results that need no rounding: sign injection, min/max, compare, classify, and the
-// NaN/infinity cases of add, sub and mul. hit_o = 0 means the arithmetic path decides.
+// special operands of add, sub, mul, div and sqrt. hit_o = 0 means the arithmetic path decides.
 `default_nettype none
 module fpu_direct (
   input  wire fpu_pkg::op_e    op_i,
@@ -9,7 +9,8 @@ module fpu_direct (
   input  wire logic            b_zero_i, b_inf_i, b_nan_i, b_snan_i,
   output      logic            hit_o,
   output      logic [31:0]     result_o,
-  output      logic            nv_o
+  output      logic            nv_o,
+  output      logic            dz_o
 );
   logic any_nan, any_snan, both_zero;
   logic lt_total;   // a < b with -0 < +0, meaningless for NaN
@@ -33,6 +34,7 @@ module fpu_direct (
     hit_o    = 1'b1;
     result_o = 32'd0;
     nv_o     = 1'b0;
+    dz_o     = 1'b0;
     case (op_i)
       fpu_pkg::OP_ADD, fpu_pkg::OP_SUB: begin
         if (any_nan) begin
@@ -58,6 +60,37 @@ module fpu_direct (
           nv_o     = 1'b1;
         end else if (a_inf_i || b_inf_i) begin
           result_o = {a_i[31] ^ b_i[31], 8'hff, 23'd0};
+        end else begin
+          hit_o = 1'b0;
+        end
+      end
+      fpu_pkg::OP_DIV: begin
+        if (any_nan) begin
+          result_o = fpu_pkg::CANONICAL_NAN;
+          nv_o     = any_snan;
+        end else if ((a_inf_i && b_inf_i) || both_zero) begin
+          result_o = fpu_pkg::CANONICAL_NAN;
+          nv_o     = 1'b1;
+        end else if (a_inf_i || b_zero_i) begin
+          result_o = {a_i[31] ^ b_i[31], 8'hff, 23'd0};
+          dz_o     = !a_inf_i;
+        end else if (a_zero_i || b_inf_i) begin
+          result_o = {a_i[31] ^ b_i[31], 31'd0};
+        end else begin
+          hit_o = 1'b0;
+        end
+      end
+      fpu_pkg::OP_SQRT: begin
+        if (a_nan_i) begin
+          result_o = fpu_pkg::CANONICAL_NAN;
+          nv_o     = a_snan_i;
+        end else if (a_zero_i) begin
+          result_o = a_i;  // sqrt(-0) = -0
+        end else if (a_i[31]) begin
+          result_o = fpu_pkg::CANONICAL_NAN;
+          nv_o     = 1'b1;
+        end else if (a_inf_i) begin
+          result_o = a_i;
         end else begin
           hit_o = 1'b0;
         end

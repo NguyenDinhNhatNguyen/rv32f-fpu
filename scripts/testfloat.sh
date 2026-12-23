@@ -12,12 +12,12 @@ run_one() {
 export -f run_one
 out=build/testfloat_l$LEVEL.txt
 status=0
-for op in add:f32_add sub:f32_sub mul:f32_mul eq:f32_eq lt:f32_lt le:f32_le \
+for op in add:f32_add sub:f32_sub mul:f32_mul div:f32_div sqrt:f32_sqrt eq:f32_eq lt:f32_lt le:f32_le \
           f2i:f32_to_i32 f2u:f32_to_ui32 i2f:i32_to_f32 u2f:ui32_to_f32; do
   for rm in rne:-rnear_even rtz:-rminMag rdn:-rmin rup:-rmax rmm:-rnear_maxMag; do
     echo "${op%%:*} ${op##*:} ${rm%%:*} ${rm##*:}"
   done
 done | xargs -P "$(nproc)" -L 1 bash -c 'run_one "$@"' _ > "$out" || status=1
 sort "$out"
-awk '$1=="PASS"{p++; n+=$3} END{printf "%d of 50 runs passed, %d vectors\n", p, n; exit p!=50}' "$out" || status=1
+awk '$1=="PASS"{p++; n+=$3} END{printf "%d of 60 runs passed, %d vectors\n", p, n; exit p!=60}' "$out" || status=1
 exit $status
