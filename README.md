@@ -75,8 +75,10 @@ There is no input to cancel an operation in flight. The core must resolve the dy
 | Square root, all 2^24 significand and exponent-parity pairs, 5 rounding modes | `make sqrt-all` | 5 x 16,777,216 operations pass |
 | Random mix of all operations | `make rand SEED=1` to `SEED=4` | 4 x 50,000,000 operations pass (`COUNT=50000000`) |
 | Bug injection | `make bugs` | 35 of 35 bugs caught |
+| cocotb testbench: directed, random, latency | `make cocotb` | 3 of 3 tests pass: 20,966 directed and 20,000 random operations, 880 latency checks. It catches the same 35 of 35 bugs |
 
 - The 65 TestFloat runs are 13 operations in 5 rounding modes. `fmadd.s` stays at level 1 in the full run, because level 2 has far too many three-operand vectors. TestFloat has no vectors for min/max, sign injection and `fclass`. The random test checks those against a small model in `tb/tb_fpu.cpp`, and the other three fused operations against SoftFloat.
+- `tb/cocotb/` is a second testbench, written apart from `tb/tb_fpu.cpp`. Python drives both handshakes. Expected values come from SoftFloat through `ctypes`, and sign injection, min/max, compare and `fclass` are written from the RISC-V manual. Its latency test checks each operation against the latency table above.
 - Every test except `make latency` stalls input and output at random and checks result, flags, tag, order, and that a stalled output stays stable.
 - The random test fails if it misses any operation and rounding mode pair, any pair of operand classes, or any triple of classes for the fused operations.
 - `scripts/bug_injection.py` puts one bug at a time into a copy of the RTL and expects the random test to fail.
@@ -108,6 +110,12 @@ make          # lint, TestFloat level 1, random test
 ```
 
 The first run downloads SoftFloat and TestFloat at pinned commits into `build/`.
+
+cocotb, with OSS CAD Suite on the path (its Python includes cocotb):
+
+```bash
+make cocotb   # about 15 seconds; N=<count> sets the length of the random test
+```
 
 Formal, with [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) on the path:
 
