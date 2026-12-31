@@ -24,7 +24,7 @@ BUGS = [
     ("nmsub_product_sign", TOP, "m_sign ^ (op_i == fpu_pkg::OP_NMSUB || ", "m_sign ^ ("),
     ("msub_addend_sign", TOP, "c_sign ^ (op_i == fpu_pkg::OP_MSUB || ", "c_sign ^ ("),
     ("mul_zero_sign", TOP, "s_sign = p_sign;", "s_sign = 1'b0;"),
-    ("mul_bias", TOP, "signed'({3'd0, m_exp}) - 11'sd127;", "signed'({3'd0, m_exp}) - 11'sd126;"),
+    ("mul_bias", TOP, "$signed({3'd0, m_exp}) - 11'sd127;", "$signed({3'd0, m_exp}) - 11'sd126;"),
     ("zero_product_exp", TOP, "(p_zero || s_zero) ? 11'sd0 : gap", "s_zero ? 11'sd0 : gap"),
     ("rne_ties_up", TOP, "round_up = guard && (lsb || sticky)", "round_up = guard"),
     ("rup_ignores_sticky", TOP, "round_up = !sign && (guard || sticky)", "round_up = !sign && guard"),

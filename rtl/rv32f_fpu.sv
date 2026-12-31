@@ -151,8 +151,8 @@ module rv32f_fpu #(
   // When it is so large that the product lies wholly below its guard bit, the distance is
   // negative. S2 then leaves it at the top, and the product only acts as sticky.
   logic signed [10:0] p_exp, gap;
-  assign p_exp = signed'({3'd0, a_exp}) + signed'({3'd0, m_exp}) - 11'sd127;
-  assign gap   = p_exp + 11'sd27 - signed'({3'd0, s_exp});
+  assign p_exp = $signed({3'd0, a_exp}) + $signed({3'd0, m_exp}) - 11'sd127;
+  assign gap   = p_exp + 11'sd27 - $signed({3'd0, s_exp});
 
   logic int_neg;
   assign int_neg = op_i == fpu_pkg::OP_I2F && a_i[31];
@@ -189,7 +189,7 @@ module rv32f_fpu #(
       else             s1_q <= {s_sig, 8'd0};
 
       if (no_round || is_x2f) gap1_q <= 11'sd0;
-      else if (is_f2x)        gap1_q <= 11'sd158 - signed'({3'd0, a_exp});
+      else if (is_f2x)        gap1_q <= 11'sd158 - $signed({3'd0, a_exp});
       else                    gap1_q <= (p_zero || s_zero) ? 11'sd0 : gap;
 
       if (is_x2f)       sign1_q <= int_neg;
@@ -197,9 +197,9 @@ module rv32f_fpu #(
       else              sign1_q <= p_sign && !is_sqrt;
 
       if (is_x2f)       exp1_q <= 11'sd157;  // bit 31 of the integer is the top bit
-      else if (is_div)  exp1_q <= signed'({3'd0, a_exp}) - signed'({3'd0, b_exp}) + 11'sd127;
-      else if (is_sqrt) exp1_q <= signed'({3'd0, a_exp});
-      else if (p_zero)  exp1_q <= signed'({3'd0, s_exp}) - 11'sd1;
+      else if (is_div)  exp1_q <= $signed({3'd0, a_exp}) - $signed({3'd0, b_exp}) + 11'sd127;
+      else if (is_sqrt) exp1_q <= $signed({3'd0, a_exp});
+      else if (p_zero)  exp1_q <= $signed({3'd0, s_exp}) - 11'sd1;
       else              exp1_q <= p_exp + 11'sd26;
     end
   end

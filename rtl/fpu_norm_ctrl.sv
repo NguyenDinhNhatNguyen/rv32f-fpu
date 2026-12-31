@@ -74,7 +74,7 @@ module fpu_norm_ctrl (
   logic signed [10:0] diff, neg_exp;
   logic               normal;
 
-  assign diff    = exp_i - signed'({4'd0, lz});
+  assign diff    = exp_i - $signed({4'd0, lz});
   assign neg_exp = -exp_i;
   assign normal  = !diff[10];
 
