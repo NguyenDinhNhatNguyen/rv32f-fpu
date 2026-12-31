@@ -1,133 +1,133 @@
-SBY  0:11:05 [rv32f_fpu_cover] Removing directory '<repo>/formal/sby/rv32f_fpu_cover'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_pkg.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_classify.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_direct.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_fma_special.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_norm_ctrl.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_norm_shift.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_divsqrt.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/rv32f_fpu.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/rv32f_fpu_formal.sv'.
-SBY  0:11:05 [rv32f_fpu_cover] engine_0: smtbmc bitwuzla
-SBY  0:11:05 [rv32f_fpu_cover] base: starting process "cd rv32f_fpu_cover/src; yosys -ql ../model/design.log ../model/design.ys"
-SBY  0:11:05 [rv32f_fpu_cover] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
-SBY  0:11:05 [rv32f_fpu_cover] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
-SBY  0:11:06 [rv32f_fpu_cover] base: finished (returncode=0)
-SBY  0:11:06 [rv32f_fpu_cover] prep: starting process "cd rv32f_fpu_cover/model; yosys -ql design_prep.log design_prep.ys"
-SBY  0:11:06 [rv32f_fpu_cover] prep: finished (returncode=0)
-SBY  0:11:06 [rv32f_fpu_cover] smt2: starting process "cd rv32f_fpu_cover/model; yosys -ql design_smt2.log design_smt2.ys"
-SBY  0:11:06 [rv32f_fpu_cover] smt2: finished (returncode=0)
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: starting process "cd rv32f_fpu_cover; yosys-smtbmc -s bitwuzla --presat --unroll -c --noprogress -t 20  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Solver: bitwuzla
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at rv32f_fpu_fv_top.u_mon: c_fpu_reset
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
-SBY  0:11:07 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
-SBY  0:11:08 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
-SBY  0:11:08 [rv32f_fpu_cover] engine_0: ##   0:00:01  Checking cover reachability in step 6..
-SBY  0:11:08 [rv32f_fpu_cover] engine_0: ##   0:00:01  Checking cover reachability in step 7..
-SBY  0:11:08 [rv32f_fpu_cover] engine_0: ##   0:00:01  Checking cover reachability in step 8..
-SBY  0:11:08 [rv32f_fpu_cover] engine_0: ##   0:00:01  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_lat_div
-SBY  0:11:08 [rv32f_fpu_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace1.vcd
-SBY  0:11:09 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace1_tb.v
-SBY  0:11:09 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace1.smtc
-SBY  0:11:09 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace1.yw
-SBY  0:11:09 [rv32f_fpu_cover] engine_0: ##   0:00:02  Checking cover reachability in step 8..
-SBY  0:11:09 [rv32f_fpu_cover] engine_0: ##   0:00:02  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_sgnj
-SBY  0:11:09 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace2.vcd
-SBY  0:11:11 [rv32f_fpu_cover] engine_0: ##   0:00:04  Writing trace to Verilog testbench: engine_0/trace2_tb.v
-SBY  0:11:11 [rv32f_fpu_cover] engine_0: ##   0:00:04  Writing trace to constraints file: engine_0/trace2.smtc
-SBY  0:11:11 [rv32f_fpu_cover] engine_0: ##   0:00:04  Writing trace to Yosys witness file: engine_0/trace2.yw
-SBY  0:11:11 [rv32f_fpu_cover] engine_0: ##   0:00:04  Checking cover reachability in step 8..
-SBY  0:11:11 [rv32f_fpu_cover] engine_0: ##   0:00:04  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_minmax
-SBY  0:11:11 [rv32f_fpu_cover] engine_0: ##   0:00:04  Writing trace to VCD file: engine_0/trace3.vcd
-SBY  0:11:12 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to Verilog testbench: engine_0/trace3_tb.v
-SBY  0:11:12 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to constraints file: engine_0/trace3.smtc
-SBY  0:11:12 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to Yosys witness file: engine_0/trace3.yw
-SBY  0:11:12 [rv32f_fpu_cover] engine_0: ##   0:00:05  Checking cover reachability in step 8..
-SBY  0:11:12 [rv32f_fpu_cover] engine_0: ##   0:00:05  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_order
-SBY  0:11:12 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to VCD file: engine_0/trace4.vcd
-SBY  0:11:13 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to Verilog testbench: engine_0/trace4_tb.v
-SBY  0:11:13 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to constraints file: engine_0/trace4.smtc
-SBY  0:11:13 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to Yosys witness file: engine_0/trace4.yw
-SBY  0:11:13 [rv32f_fpu_cover] engine_0: ##   0:00:06  Checking cover reachability in step 8..
-SBY  0:11:13 [rv32f_fpu_cover] engine_0: ##   0:00:06  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_latency
-SBY  0:11:13 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to VCD file: engine_0/trace5.vcd
-SBY  0:11:14 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to Verilog testbench: engine_0/trace5_tb.v
-SBY  0:11:14 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to constraints file: engine_0/trace5.smtc
-SBY  0:11:14 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to Yosys witness file: engine_0/trace5.yw
-SBY  0:11:14 [rv32f_fpu_cover] engine_0: ##   0:00:07  Checking cover reachability in step 8..
-SBY  0:11:14 [rv32f_fpu_cover] engine_0: ##   0:00:07  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_cvt_i2f
-SBY  0:11:14 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to VCD file: engine_0/trace6.vcd
-SBY  0:11:16 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to Verilog testbench: engine_0/trace6_tb.v
-SBY  0:11:16 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to constraints file: engine_0/trace6.smtc
-SBY  0:11:16 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to Yosys witness file: engine_0/trace6.yw
-SBY  0:11:16 [rv32f_fpu_cover] engine_0: ##   0:00:08  Checking cover reachability in step 8..
-SBY  0:11:16 [rv32f_fpu_cover] engine_0: ##   0:00:09  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_nan
-SBY  0:11:16 [rv32f_fpu_cover] engine_0: ##   0:00:09  Writing trace to VCD file: engine_0/trace7.vcd
-SBY  0:11:17 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to Verilog testbench: engine_0/trace7_tb.v
-SBY  0:11:17 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to constraints file: engine_0/trace7.smtc
-SBY  0:11:17 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to Yosys witness file: engine_0/trace7.yw
-SBY  0:11:17 [rv32f_fpu_cover] engine_0: ##   0:00:10  Checking cover reachability in step 8..
-SBY  0:11:17 [rv32f_fpu_cover] engine_0: ##   0:00:10  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_cvt_f2i
-SBY  0:11:17 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to VCD file: engine_0/trace8.vcd
-SBY  0:11:18 [rv32f_fpu_cover] engine_0: ##   0:00:11  Writing trace to Verilog testbench: engine_0/trace8_tb.v
-SBY  0:11:18 [rv32f_fpu_cover] engine_0: ##   0:00:11  Writing trace to constraints file: engine_0/trace8.smtc
-SBY  0:11:18 [rv32f_fpu_cover] engine_0: ##   0:00:11  Writing trace to Yosys witness file: engine_0/trace8.yw
-SBY  0:11:18 [rv32f_fpu_cover] engine_0: ##   0:00:11  Checking cover reachability in step 8..
-SBY  0:11:18 [rv32f_fpu_cover] engine_0: ##   0:00:11  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_invalid
-SBY  0:11:18 [rv32f_fpu_cover] engine_0: ##   0:00:11  Writing trace to VCD file: engine_0/trace9.vcd
-SBY  0:11:19 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to Verilog testbench: engine_0/trace9_tb.v
-SBY  0:11:19 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to constraints file: engine_0/trace9.smtc
-SBY  0:11:19 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to Yosys witness file: engine_0/trace9.yw
-SBY  0:11:19 [rv32f_fpu_cover] engine_0: ##   0:00:12  Checking cover reachability in step 8..
-SBY  0:11:19 [rv32f_fpu_cover] engine_0: ##   0:00:12  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_divzero
-SBY  0:11:19 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to VCD file: engine_0/trace10.vcd
-SBY  0:11:22 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to Verilog testbench: engine_0/trace10_tb.v
-SBY  0:11:22 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to constraints file: engine_0/trace10.smtc
-SBY  0:11:22 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to Yosys witness file: engine_0/trace10.yw
-SBY  0:11:22 [rv32f_fpu_cover] engine_0: ##   0:00:15  Checking cover reachability in step 8..
-SBY  0:11:22 [rv32f_fpu_cover] engine_0: ##   0:00:15  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_class
-SBY  0:11:22 [rv32f_fpu_cover] engine_0: ##   0:00:15  Writing trace to VCD file: engine_0/trace11.vcd
-SBY  0:11:26 [rv32f_fpu_cover] engine_0: ##   0:00:19  Writing trace to Verilog testbench: engine_0/trace11_tb.v
-SBY  0:11:26 [rv32f_fpu_cover] engine_0: ##   0:00:19  Writing trace to constraints file: engine_0/trace11.smtc
-SBY  0:11:27 [rv32f_fpu_cover] engine_0: ##   0:00:19  Writing trace to Yosys witness file: engine_0/trace11.yw
-SBY  0:11:27 [rv32f_fpu_cover] engine_0: ##   0:00:19  Checking cover reachability in step 8..
-SBY  0:11:27 [rv32f_fpu_cover] engine_0: ##   0:00:20  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_compare
-SBY  0:11:27 [rv32f_fpu_cover] engine_0: ##   0:00:20  Writing trace to VCD file: engine_0/trace12.vcd
-SBY  0:11:32 [rv32f_fpu_cover] engine_0: ##   0:00:25  Writing trace to Verilog testbench: engine_0/trace12_tb.v
-SBY  0:11:33 [rv32f_fpu_cover] engine_0: ##   0:00:25  Writing trace to constraints file: engine_0/trace12.smtc
-SBY  0:11:33 [rv32f_fpu_cover] engine_0: ##   0:00:25  Writing trace to Yosys witness file: engine_0/trace12.yw
-SBY  0:11:33 [rv32f_fpu_cover] engine_0: ##   0:00:26  Checking cover reachability in step 8..
-SBY  0:11:33 [rv32f_fpu_cover] engine_0: ##   0:00:26  Checking cover reachability in step 9..
-SBY  0:11:34 [rv32f_fpu_cover] engine_0: ##   0:00:27  Reached cover statement in step 9 at rv32f_fpu_fv_top.u_mon: c_fpu_stable
-SBY  0:11:34 [rv32f_fpu_cover] engine_0: ##   0:00:27  Writing trace to VCD file: engine_0/trace13.vcd
-SBY  0:11:45 [rv32f_fpu_cover] engine_0: ##   0:00:38  Writing trace to Verilog testbench: engine_0/trace13_tb.v
-SBY  0:11:45 [rv32f_fpu_cover] engine_0: ##   0:00:38  Writing trace to constraints file: engine_0/trace13.smtc
-SBY  0:11:45 [rv32f_fpu_cover] engine_0: ##   0:00:38  Writing trace to Yosys witness file: engine_0/trace13.yw
-SBY  0:11:46 [rv32f_fpu_cover] engine_0: ##   0:00:39  Status: passed
-SBY  0:11:46 [rv32f_fpu_cover] engine_0: finished (returncode=0)
-SBY  0:11:46 [rv32f_fpu_cover] engine_0: Status returned by engine: pass
-SBY  0:11:46 [rv32f_fpu_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:40 (40)
-SBY  0:11:46 [rv32f_fpu_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:41 (41)
-SBY  0:11:46 [rv32f_fpu_cover] summary: engine_0 (smtbmc bitwuzla) returned pass
-SBY  0:11:46 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace0.vcd
-SBY  0:11:46 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_reset at rv32f_fpu_formal.sv:298.7-298.47 step 2
-SBY  0:11:46 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace1.vcd
-SBY  0:11:46 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_lat_div at rv32f_fpu_formal.sv:302.7-302.62 step 8
-SBY  0:11:46 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace10.vcd
-SBY  0:11:46 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_divzero at rv32f_fpu_formal.sv:309.7-309.115 step 8
-SBY  0:11:46 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace11.vcd
-SBY  0:11:46 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_class at rv32f_fpu_formal.sv:304.7-304.92 step 8
-SBY  0:11:46 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace12.vcd
-SBY  0:11:46 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_compare at rv32f_fpu_formal.sv:305.7-305.82 step 8
-SBY  0:11:46 [rv32f_fpu_cover] summary: and 9 further traces
-SBY  0:11:46 [rv32f_fpu_cover] summary: see rv32f_fpu_cover/PASS for a complete summary
-SBY  0:11:46 [rv32f_fpu_cover] DONE (PASS, rc=0)
+SBY 11:24:03 [rv32f_fpu_cover] Removing directory '<repo>/formal/sby/rv32f_fpu_cover'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_pkg.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_classify.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_direct.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_fma_special.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_norm_ctrl.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_norm_shift.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/fpu_divsqrt.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/rv32f_fpu.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_cover/src/rv32f_fpu_formal.sv'.
+SBY 11:24:03 [rv32f_fpu_cover] engine_0: smtbmc bitwuzla
+SBY 11:24:03 [rv32f_fpu_cover] base: starting process "cd rv32f_fpu_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:24:04 [rv32f_fpu_cover] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY 11:24:04 [rv32f_fpu_cover] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY 11:24:04 [rv32f_fpu_cover] base: finished (returncode=0)
+SBY 11:24:04 [rv32f_fpu_cover] prep: starting process "cd rv32f_fpu_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:24:04 [rv32f_fpu_cover] prep: finished (returncode=0)
+SBY 11:24:04 [rv32f_fpu_cover] smt2: starting process "cd rv32f_fpu_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:24:04 [rv32f_fpu_cover] smt2: finished (returncode=0)
+SBY 11:24:04 [rv32f_fpu_cover] engine_0: starting process "cd rv32f_fpu_cover; yosys-smtbmc -s bitwuzla --presat --unroll -c --noprogress -t 20  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 11:24:04 [rv32f_fpu_cover] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at rv32f_fpu_fv_top.u_mon: c_fpu_reset
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 11:24:05 [rv32f_fpu_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:24:06 [rv32f_fpu_cover] engine_0: ##   0:00:01  Checking cover reachability in step 7..
+SBY 11:24:06 [rv32f_fpu_cover] engine_0: ##   0:00:01  Checking cover reachability in step 8..
+SBY 11:24:06 [rv32f_fpu_cover] engine_0: ##   0:00:01  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_lat_div
+SBY 11:24:06 [rv32f_fpu_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 11:24:07 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 11:24:07 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 11:24:07 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 11:24:07 [rv32f_fpu_cover] engine_0: ##   0:00:02  Checking cover reachability in step 8..
+SBY 11:24:07 [rv32f_fpu_cover] engine_0: ##   0:00:02  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_sgnj
+SBY 11:24:07 [rv32f_fpu_cover] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 11:24:08 [rv32f_fpu_cover] engine_0: ##   0:00:03  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 11:24:08 [rv32f_fpu_cover] engine_0: ##   0:00:03  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 11:24:08 [rv32f_fpu_cover] engine_0: ##   0:00:03  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 11:24:08 [rv32f_fpu_cover] engine_0: ##   0:00:03  Checking cover reachability in step 8..
+SBY 11:24:08 [rv32f_fpu_cover] engine_0: ##   0:00:03  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_minmax
+SBY 11:24:08 [rv32f_fpu_cover] engine_0: ##   0:00:03  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 11:24:09 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 11:24:09 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 11:24:10 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 11:24:10 [rv32f_fpu_cover] engine_0: ##   0:00:05  Checking cover reachability in step 8..
+SBY 11:24:10 [rv32f_fpu_cover] engine_0: ##   0:00:05  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_order
+SBY 11:24:10 [rv32f_fpu_cover] engine_0: ##   0:00:05  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 11:24:11 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 11:24:11 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 11:24:11 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 11:24:11 [rv32f_fpu_cover] engine_0: ##   0:00:06  Checking cover reachability in step 8..
+SBY 11:24:11 [rv32f_fpu_cover] engine_0: ##   0:00:06  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_latency
+SBY 11:24:11 [rv32f_fpu_cover] engine_0: ##   0:00:06  Writing trace to VCD file: engine_0/trace5.vcd
+SBY 11:24:12 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY 11:24:12 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to constraints file: engine_0/trace5.smtc
+SBY 11:24:12 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY 11:24:12 [rv32f_fpu_cover] engine_0: ##   0:00:07  Checking cover reachability in step 8..
+SBY 11:24:12 [rv32f_fpu_cover] engine_0: ##   0:00:07  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_cvt_i2f
+SBY 11:24:12 [rv32f_fpu_cover] engine_0: ##   0:00:07  Writing trace to VCD file: engine_0/trace6.vcd
+SBY 11:24:13 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY 11:24:13 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to constraints file: engine_0/trace6.smtc
+SBY 11:24:13 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY 11:24:13 [rv32f_fpu_cover] engine_0: ##   0:00:08  Checking cover reachability in step 8..
+SBY 11:24:13 [rv32f_fpu_cover] engine_0: ##   0:00:08  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_nan
+SBY 11:24:13 [rv32f_fpu_cover] engine_0: ##   0:00:08  Writing trace to VCD file: engine_0/trace7.vcd
+SBY 11:24:14 [rv32f_fpu_cover] engine_0: ##   0:00:09  Writing trace to Verilog testbench: engine_0/trace7_tb.v
+SBY 11:24:14 [rv32f_fpu_cover] engine_0: ##   0:00:09  Writing trace to constraints file: engine_0/trace7.smtc
+SBY 11:24:14 [rv32f_fpu_cover] engine_0: ##   0:00:09  Writing trace to Yosys witness file: engine_0/trace7.yw
+SBY 11:24:14 [rv32f_fpu_cover] engine_0: ##   0:00:09  Checking cover reachability in step 8..
+SBY 11:24:14 [rv32f_fpu_cover] engine_0: ##   0:00:09  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_cvt_f2i
+SBY 11:24:14 [rv32f_fpu_cover] engine_0: ##   0:00:09  Writing trace to VCD file: engine_0/trace8.vcd
+SBY 11:24:15 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to Verilog testbench: engine_0/trace8_tb.v
+SBY 11:24:15 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to constraints file: engine_0/trace8.smtc
+SBY 11:24:15 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to Yosys witness file: engine_0/trace8.yw
+SBY 11:24:15 [rv32f_fpu_cover] engine_0: ##   0:00:10  Checking cover reachability in step 8..
+SBY 11:24:15 [rv32f_fpu_cover] engine_0: ##   0:00:10  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_invalid
+SBY 11:24:15 [rv32f_fpu_cover] engine_0: ##   0:00:10  Writing trace to VCD file: engine_0/trace9.vcd
+SBY 11:24:16 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to Verilog testbench: engine_0/trace9_tb.v
+SBY 11:24:16 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to constraints file: engine_0/trace9.smtc
+SBY 11:24:16 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to Yosys witness file: engine_0/trace9.yw
+SBY 11:24:16 [rv32f_fpu_cover] engine_0: ##   0:00:12  Checking cover reachability in step 8..
+SBY 11:24:17 [rv32f_fpu_cover] engine_0: ##   0:00:12  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_divzero
+SBY 11:24:17 [rv32f_fpu_cover] engine_0: ##   0:00:12  Writing trace to VCD file: engine_0/trace10.vcd
+SBY 11:24:18 [rv32f_fpu_cover] engine_0: ##   0:00:13  Writing trace to Verilog testbench: engine_0/trace10_tb.v
+SBY 11:24:18 [rv32f_fpu_cover] engine_0: ##   0:00:13  Writing trace to constraints file: engine_0/trace10.smtc
+SBY 11:24:18 [rv32f_fpu_cover] engine_0: ##   0:00:13  Writing trace to Yosys witness file: engine_0/trace10.yw
+SBY 11:24:18 [rv32f_fpu_cover] engine_0: ##   0:00:13  Checking cover reachability in step 8..
+SBY 11:24:18 [rv32f_fpu_cover] engine_0: ##   0:00:13  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_class
+SBY 11:24:18 [rv32f_fpu_cover] engine_0: ##   0:00:13  Writing trace to VCD file: engine_0/trace11.vcd
+SBY 11:24:19 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to Verilog testbench: engine_0/trace11_tb.v
+SBY 11:24:19 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to constraints file: engine_0/trace11.smtc
+SBY 11:24:19 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to Yosys witness file: engine_0/trace11.yw
+SBY 11:24:19 [rv32f_fpu_cover] engine_0: ##   0:00:14  Checking cover reachability in step 8..
+SBY 11:24:19 [rv32f_fpu_cover] engine_0: ##   0:00:14  Reached cover statement in step 8 at rv32f_fpu_fv_top.u_mon: c_fpu_compare
+SBY 11:24:19 [rv32f_fpu_cover] engine_0: ##   0:00:14  Writing trace to VCD file: engine_0/trace12.vcd
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Writing trace to Verilog testbench: engine_0/trace12_tb.v
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Writing trace to constraints file: engine_0/trace12.smtc
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Writing trace to Yosys witness file: engine_0/trace12.yw
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Checking cover reachability in step 8..
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Checking cover reachability in step 9..
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Reached cover statement in step 9 at rv32f_fpu_fv_top.u_mon: c_fpu_stable
+SBY 11:24:20 [rv32f_fpu_cover] engine_0: ##   0:00:15  Writing trace to VCD file: engine_0/trace13.vcd
+SBY 11:24:22 [rv32f_fpu_cover] engine_0: ##   0:00:17  Writing trace to Verilog testbench: engine_0/trace13_tb.v
+SBY 11:24:22 [rv32f_fpu_cover] engine_0: ##   0:00:17  Writing trace to constraints file: engine_0/trace13.smtc
+SBY 11:24:22 [rv32f_fpu_cover] engine_0: ##   0:00:17  Writing trace to Yosys witness file: engine_0/trace13.yw
+SBY 11:24:22 [rv32f_fpu_cover] engine_0: ##   0:00:17  Status: passed
+SBY 11:24:22 [rv32f_fpu_cover] engine_0: finished (returncode=0)
+SBY 11:24:22 [rv32f_fpu_cover] engine_0: Status returned by engine: pass
+SBY 11:24:22 [rv32f_fpu_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:18 (18)
+SBY 11:24:22 [rv32f_fpu_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:18 (18)
+SBY 11:24:22 [rv32f_fpu_cover] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 11:24:22 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace0.vcd
+SBY 11:24:22 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_reset at rv32f_fpu_formal.sv:300.7-300.47 step 2
+SBY 11:24:22 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace1.vcd
+SBY 11:24:22 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_lat_div at rv32f_fpu_formal.sv:304.7-304.62 step 8
+SBY 11:24:22 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace10.vcd
+SBY 11:24:22 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_divzero at rv32f_fpu_formal.sv:311.7-311.115 step 8
+SBY 11:24:22 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace11.vcd
+SBY 11:24:22 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_class at rv32f_fpu_formal.sv:306.7-306.92 step 8
+SBY 11:24:22 [rv32f_fpu_cover] summary: cover trace: rv32f_fpu_cover/engine_0/trace12.vcd
+SBY 11:24:22 [rv32f_fpu_cover] summary:   reached cover statement rv32f_fpu_fv_top.u_mon.c_fpu_compare at rv32f_fpu_formal.sv:307.7-307.82 step 8
+SBY 11:24:22 [rv32f_fpu_cover] summary: and 9 further traces
+SBY 11:24:22 [rv32f_fpu_cover] summary: see rv32f_fpu_cover/PASS for a complete summary
+SBY 11:24:22 [rv32f_fpu_cover] DONE (PASS, rc=0)

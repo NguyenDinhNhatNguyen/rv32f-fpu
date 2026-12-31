@@ -54,12 +54,14 @@ module rv32f_fpu_fv_mon #(
 
   // FCLASS.S mask, RISC-V Table 29
   function automatic logic [9:0] f_class(input logic [31:0] x);
-    f_class = 10'd0;
-    if (f_nan(x))       f_class[f_snan(x) ? 8 : 9] = 1'b1;
-    else if (f_inf(x))  f_class[x[31] ? 0 : 7] = 1'b1;
-    else if (f_zero(x)) f_class[x[31] ? 3 : 4] = 1'b1;
-    else if (f_sub(x))  f_class[x[31] ? 2 : 5] = 1'b1;
-    else                f_class[x[31] ? 1 : 6] = 1'b1;
+    logic n, s, fin, num;
+    n   = x[31];
+    fin = !f_nan(x) && !f_inf(x);
+    num = fin && !f_zero(x) && !f_sub(x);
+    s   = f_snan(x);
+    f_class = {f_nan(x) && !s, s,
+               f_inf(x) && !n, num && !n, f_sub(x) && !n, f_zero(x) && !n,
+               f_zero(x) && n, f_sub(x) && n, num && n, f_inf(x) && n};
   endfunction
 
   // Exact binary32 encoding of an integer magnitude m <= 2^24 (no rounding needed)

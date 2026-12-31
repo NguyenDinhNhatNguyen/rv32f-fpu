@@ -81,7 +81,9 @@ There is no input to cancel an operation in flight. The core must resolve the dy
 - The random test fails if it misses any operation and rounding mode pair, any pair of operand classes, or any triple of classes for the fused operations.
 - `scripts/bug_injection.py` puts one bug at a time into a copy of the RTL and expects the random test to fail.
 
-Not done: formal proof, exhaustive tests of the conversions, gate-level simulation, and a run on a real board.
+Formal: SymbiYosys and Q3AFORMAL check 13 assertions on reset, handshake, order, latency, and every result that RISC-V fixes without rounding. Two are proven, the rest pass bounded checks, none fail. Rounded arithmetic results are left to TestFloat. Plan, properties and results are in [`formal/`](formal/), see [the report](formal/rv32f_fpu_formal_report.md).
+
+Not done: an unbounded proof of the result properties, exhaustive tests of the conversions, gate-level simulation, and a run on a real board.
 
 ## Size and speed
 
@@ -107,6 +109,14 @@ make          # lint, TestFloat level 1, random test
 
 The first run downloads SoftFloat and TestFloat at pinned commits into `build/`.
 
+Formal, with [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) on the path:
+
+```bash
+cd formal/sby
+sby -f rv32f_fpu.sby cover          # all 14 covers, about 2 minutes
+sby -f rv32f_fpu_each.sby a_order   # one assertion; task names are a_<name>
+```
+
 ## Plan
 
 1. Connect to an RV32IM core and run the riscv-tests `rv32uf` programs
@@ -114,7 +124,7 @@ The first run downloads SoftFloat and TestFloat at pinned commits into `build/`.
 
 ## References
 
-- RISC-V Unprivileged ISA, F extension
+- [RISC-V Unprivileged ISA](https://github.com/riscv/riscv-isa-manual/releases/tag/20250508), F extension
 - [Berkeley SoftFloat](https://github.com/ucb-bar/berkeley-softfloat-3) and [TestFloat](https://github.com/ucb-bar/berkeley-testfloat-3) by John R. Hauser
 - [IRIS SPARC V8 FPU](https://github.com/jirgais/iris-sparc-fpu) by Jiri Gaisler gave the idea for the project and for testing with TestFloat. IRIS is GPL-2.0 and no code was taken from it.
 

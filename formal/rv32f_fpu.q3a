@@ -12,4 +12,5 @@ source systemverilog "../rtl/rv32f_fpu.sv"
 source systemverilog "rv32f_fpu_formal.sv"
 option profile Q3A-FREE-EVENT-MASK-SYNTHESIS-DEVELOPMENT
 option event_cnf compact-v6
-initial_reset rst_ni active_low
+reset rst_ni active_low cycles 1 clock clk_i
+reset_step clk_i

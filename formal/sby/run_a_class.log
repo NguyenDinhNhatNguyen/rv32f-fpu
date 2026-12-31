@@ -1,70 +1,69 @@
-SBY  6:23:10 [rv32f_fpu_each_a_class] Removing directory '<repo>/formal/sby/rv32f_fpu_each_a_class'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_pkg.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_classify.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_direct.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_fma_special.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_norm_ctrl.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_norm_shift.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_divsqrt.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/rv32f_fpu.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/rv32f_fpu_formal.sv'.
-SBY  6:23:10 [rv32f_fpu_each_a_class] engine_0: smtbmc bitwuzla
-SBY  6:23:10 [rv32f_fpu_each_a_class] base: starting process "cd rv32f_fpu_each_a_class/src; yosys -ql ../model/design.log ../model/design.ys"
-SBY  6:23:11 [rv32f_fpu_each_a_class] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
-SBY  6:23:11 [rv32f_fpu_each_a_class] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
-SBY  6:23:11 [rv32f_fpu_each_a_class] base: finished (returncode=0)
-SBY  6:23:11 [rv32f_fpu_each_a_class] prep: starting process "cd rv32f_fpu_each_a_class/model; yosys -ql design_prep.log design_prep.ys"
-SBY  6:23:12 [rv32f_fpu_each_a_class] prep: finished (returncode=0)
-SBY  6:23:12 [rv32f_fpu_each_a_class] smt2: starting process "cd rv32f_fpu_each_a_class/model; yosys -ql design_smt2.log design_smt2.ys"
-SBY  6:23:12 [rv32f_fpu_each_a_class] smt2: finished (returncode=0)
-SBY  6:23:12 [rv32f_fpu_each_a_class] engine_0: starting process "cd rv32f_fpu_each_a_class; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
-SBY  6:23:12 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Solver: bitwuzla
-SBY  6:23:12 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 0..
-SBY  6:23:12 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 0..
-SBY  6:23:12 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 1..
-SBY  6:23:12 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 1..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 2..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 2..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 3..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 3..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 4..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 4..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 5..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 5..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 6..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 6..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 7..
-SBY  6:23:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 7..
-SBY  6:23:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 8..
-SBY  6:23:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 8..
-SBY  6:23:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 9..
-SBY  6:23:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:02  Checking assertions in step 9..
-SBY  6:23:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:02  Checking assumptions in step 10..
-SBY  6:23:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:02  Checking assertions in step 10..
-SBY  6:23:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:03  Checking assumptions in step 11..
-SBY  6:23:16 [rv32f_fpu_each_a_class] engine_0: ##   0:00:03  Checking assertions in step 11..
-SBY  6:23:17 [rv32f_fpu_each_a_class] engine_0: ##   0:00:04  Checking assumptions in step 12..
-SBY  6:23:17 [rv32f_fpu_each_a_class] engine_0: ##   0:00:04  Checking assertions in step 12..
-SBY  6:23:19 [rv32f_fpu_each_a_class] engine_0: ##   0:00:06  Checking assumptions in step 13..
-SBY  6:23:19 [rv32f_fpu_each_a_class] engine_0: ##   0:00:07  Checking assertions in step 13..
-SBY  6:23:21 [rv32f_fpu_each_a_class] engine_0: ##   0:00:09  Checking assumptions in step 14..
-SBY  6:23:21 [rv32f_fpu_each_a_class] engine_0: ##   0:00:09  Checking assertions in step 14..
-SBY  6:23:23 [rv32f_fpu_each_a_class] engine_0: ##   0:00:10  Checking assumptions in step 15..
-SBY  6:23:23 [rv32f_fpu_each_a_class] engine_0: ##   0:00:10  Checking assertions in step 15..
-SBY  6:23:28 [rv32f_fpu_each_a_class] engine_0: ##   0:00:15  Checking assumptions in step 16..
-SBY  6:23:29 [rv32f_fpu_each_a_class] engine_0: ##   0:00:16  Checking assertions in step 16..
-SBY  6:23:37 [rv32f_fpu_each_a_class] engine_0: ##   0:00:25  Checking assumptions in step 17..
-SBY  6:23:38 [rv32f_fpu_each_a_class] engine_0: ##   0:00:25  Checking assertions in step 17..
-SBY  6:23:44 [rv32f_fpu_each_a_class] engine_0: ##   0:00:32  Checking assumptions in step 18..
-SBY  6:23:45 [rv32f_fpu_each_a_class] engine_0: ##   0:00:32  Checking assertions in step 18..
-SBY  6:24:22 [rv32f_fpu_each_a_class] engine_0: ##   0:01:09  Checking assumptions in step 19..
-SBY  6:24:22 [rv32f_fpu_each_a_class] engine_0: ##   0:01:10  Checking assertions in step 19..
-SBY  6:25:22 [rv32f_fpu_each_a_class] engine_0: ##   0:02:10  waiting for solver (1 minute)
-SBY  6:26:12 [rv32f_fpu_each_a_class] engine_0: ##   0:02:59  Status: passed
-SBY  6:26:12 [rv32f_fpu_each_a_class] engine_0: finished (returncode=0)
-SBY  6:26:12 [rv32f_fpu_each_a_class] engine_0: Status returned by engine: pass
-SBY  6:26:12 [rv32f_fpu_each_a_class] summary: Elapsed clock time [H:MM:SS (secs)]: 0:03:01 (181)
-SBY  6:26:12 [rv32f_fpu_each_a_class] summary: Elapsed process time [H:MM:SS (secs)]: 0:03:01 (181)
-SBY  6:26:12 [rv32f_fpu_each_a_class] summary: engine_0 (smtbmc bitwuzla) returned pass
-SBY  6:26:12 [rv32f_fpu_each_a_class] summary: engine_0 did not produce any traces
-SBY  6:26:12 [rv32f_fpu_each_a_class] DONE (PASS, rc=0)
+SBY 11:22:12 [rv32f_fpu_each_a_class] Removing directory '<repo>/formal/sby/rv32f_fpu_each_a_class'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_pkg.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_classify.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_direct.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_fma_special.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_norm_ctrl.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_norm_shift.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/fpu_divsqrt.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/rv32f_fpu.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_class/src/rv32f_fpu_formal.sv'.
+SBY 11:22:12 [rv32f_fpu_each_a_class] engine_0: smtbmc bitwuzla
+SBY 11:22:12 [rv32f_fpu_each_a_class] base: starting process "cd rv32f_fpu_each_a_class/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:22:12 [rv32f_fpu_each_a_class] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY 11:22:12 [rv32f_fpu_each_a_class] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY 11:22:13 [rv32f_fpu_each_a_class] base: finished (returncode=0)
+SBY 11:22:13 [rv32f_fpu_each_a_class] prep: starting process "cd rv32f_fpu_each_a_class/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:22:13 [rv32f_fpu_each_a_class] prep: finished (returncode=0)
+SBY 11:22:13 [rv32f_fpu_each_a_class] smt2: starting process "cd rv32f_fpu_each_a_class/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:22:13 [rv32f_fpu_each_a_class] smt2: finished (returncode=0)
+SBY 11:22:13 [rv32f_fpu_each_a_class] engine_0: starting process "cd rv32f_fpu_each_a_class; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 11:22:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 11:22:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 11:22:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 11:22:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 11:22:13 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 8..
+SBY 11:22:14 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY 11:22:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 9..
+SBY 11:22:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 9..
+SBY 11:22:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 10..
+SBY 11:22:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assertions in step 10..
+SBY 11:22:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:01  Checking assumptions in step 11..
+SBY 11:22:15 [rv32f_fpu_each_a_class] engine_0: ##   0:00:02  Checking assertions in step 11..
+SBY 11:22:16 [rv32f_fpu_each_a_class] engine_0: ##   0:00:02  Checking assumptions in step 12..
+SBY 11:22:16 [rv32f_fpu_each_a_class] engine_0: ##   0:00:02  Checking assertions in step 12..
+SBY 11:22:17 [rv32f_fpu_each_a_class] engine_0: ##   0:00:03  Checking assumptions in step 13..
+SBY 11:22:17 [rv32f_fpu_each_a_class] engine_0: ##   0:00:04  Checking assertions in step 13..
+SBY 11:22:18 [rv32f_fpu_each_a_class] engine_0: ##   0:00:05  Checking assumptions in step 14..
+SBY 11:22:19 [rv32f_fpu_each_a_class] engine_0: ##   0:00:05  Checking assertions in step 14..
+SBY 11:22:20 [rv32f_fpu_each_a_class] engine_0: ##   0:00:06  Checking assumptions in step 15..
+SBY 11:22:20 [rv32f_fpu_each_a_class] engine_0: ##   0:00:06  Checking assertions in step 15..
+SBY 11:22:23 [rv32f_fpu_each_a_class] engine_0: ##   0:00:09  Checking assumptions in step 16..
+SBY 11:22:23 [rv32f_fpu_each_a_class] engine_0: ##   0:00:09  Checking assertions in step 16..
+SBY 11:22:29 [rv32f_fpu_each_a_class] engine_0: ##   0:00:15  Checking assumptions in step 17..
+SBY 11:22:29 [rv32f_fpu_each_a_class] engine_0: ##   0:00:15  Checking assertions in step 17..
+SBY 11:22:41 [rv32f_fpu_each_a_class] engine_0: ##   0:00:27  Checking assumptions in step 18..
+SBY 11:22:41 [rv32f_fpu_each_a_class] engine_0: ##   0:00:27  Checking assertions in step 18..
+SBY 11:23:03 [rv32f_fpu_each_a_class] engine_0: ##   0:00:50  Checking assumptions in step 19..
+SBY 11:23:04 [rv32f_fpu_each_a_class] engine_0: ##   0:00:50  Checking assertions in step 19..
+SBY 11:24:03 [rv32f_fpu_each_a_class] engine_0: ##   0:01:49  Status: passed
+SBY 11:24:03 [rv32f_fpu_each_a_class] engine_0: finished (returncode=0)
+SBY 11:24:03 [rv32f_fpu_each_a_class] engine_0: Status returned by engine: pass
+SBY 11:24:03 [rv32f_fpu_each_a_class] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:51 (111)
+SBY 11:24:03 [rv32f_fpu_each_a_class] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:50 (110)
+SBY 11:24:03 [rv32f_fpu_each_a_class] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 11:24:03 [rv32f_fpu_each_a_class] summary: engine_0 did not produce any traces
+SBY 11:24:03 [rv32f_fpu_each_a_class] DONE (PASS, rc=0)
