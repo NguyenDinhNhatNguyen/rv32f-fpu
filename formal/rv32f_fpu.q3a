@@ -1,0 +1,15 @@
+Q3AFORMAL_PROJECT 2
+top rv32f_fpu
+source_root "../rtl"
+source systemverilog "../rtl/fpu_pkg.sv"
+source systemverilog "../rtl/fpu_classify.sv"
+source systemverilog "../rtl/fpu_direct.sv"
+source systemverilog "../rtl/fpu_fma_special.sv"
+source systemverilog "../rtl/fpu_norm_ctrl.sv"
+source systemverilog "../rtl/fpu_norm_shift.sv"
+source systemverilog "../rtl/fpu_divsqrt.sv"
+source systemverilog "../rtl/rv32f_fpu.sv"
+source systemverilog "rv32f_fpu_formal.sv"
+option profile Q3A-FREE-EVENT-MASK-SYNTHESIS-DEVELOPMENT
+option event_cnf compact-v6
+initial_reset rst_ni active_low

@@ -1,0 +1,69 @@
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Removing directory '<repo>/formal/sby/rv32f_fpu_each_a_reset'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_pkg.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_classify.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_direct.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_fma_special.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_norm_ctrl.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_norm_shift.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/fpu_divsqrt.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/rv32f_fpu.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_reset/src/rv32f_fpu_formal.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_reset] engine_0: smtbmc bitwuzla
+SBY  6:23:03 [rv32f_fpu_each_a_reset] base: starting process "cd rv32f_fpu_each_a_reset/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:23:03 [rv32f_fpu_each_a_reset] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY  6:23:03 [rv32f_fpu_each_a_reset] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY  6:23:04 [rv32f_fpu_each_a_reset] base: finished (returncode=0)
+SBY  6:23:04 [rv32f_fpu_each_a_reset] prep: starting process "cd rv32f_fpu_each_a_reset/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:23:04 [rv32f_fpu_each_a_reset] prep: finished (returncode=0)
+SBY  6:23:04 [rv32f_fpu_each_a_reset] smt2: starting process "cd rv32f_fpu_each_a_reset/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:23:04 [rv32f_fpu_each_a_reset] smt2: finished (returncode=0)
+SBY  6:23:04 [rv32f_fpu_each_a_reset] engine_0: starting process "cd rv32f_fpu_each_a_reset; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:23:04 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  6:23:04 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:23:04 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assertions in step 6..
+SBY  6:23:05 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assumptions in step 8..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assumptions in step 9..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assertions in step 9..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assumptions in step 10..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assertions in step 10..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assumptions in step 11..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:01  Checking assertions in step 11..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assumptions in step 12..
+SBY  6:23:06 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assertions in step 12..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assumptions in step 13..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assertions in step 13..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assumptions in step 14..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assertions in step 14..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assumptions in step 15..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assertions in step 15..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:02  Checking assumptions in step 16..
+SBY  6:23:07 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:03  Checking assertions in step 16..
+SBY  6:23:08 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:03  Checking assumptions in step 17..
+SBY  6:23:08 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:03  Checking assertions in step 17..
+SBY  6:23:08 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:03  Checking assumptions in step 18..
+SBY  6:23:08 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:03  Checking assertions in step 18..
+SBY  6:23:08 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:03  Checking assumptions in step 19..
+SBY  6:23:08 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:04  Checking assertions in step 19..
+SBY  6:23:09 [rv32f_fpu_each_a_reset] engine_0: ##   0:00:04  Status: passed
+SBY  6:23:09 [rv32f_fpu_each_a_reset] engine_0: finished (returncode=0)
+SBY  6:23:09 [rv32f_fpu_each_a_reset] engine_0: Status returned by engine: pass
+SBY  6:23:09 [rv32f_fpu_each_a_reset] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY  6:23:09 [rv32f_fpu_each_a_reset] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY  6:23:09 [rv32f_fpu_each_a_reset] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY  6:23:09 [rv32f_fpu_each_a_reset] summary: engine_0 did not produce any traces
+SBY  6:23:09 [rv32f_fpu_each_a_reset] DONE (PASS, rc=0)

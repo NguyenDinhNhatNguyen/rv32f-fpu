@@ -1,0 +1,157 @@
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Removing directory '<repo>/formal/sby/rv32f_fpu_each_a_latency'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_pkg.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_classify.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_direct.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_fma_special.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_norm_ctrl.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_norm_shift.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/fpu_divsqrt.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/rv32f_fpu.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_latency/src/rv32f_fpu_formal.sv'.
+SBY  6:23:03 [rv32f_fpu_each_a_latency] engine_0: smtbmc bitwuzla
+SBY  6:23:03 [rv32f_fpu_each_a_latency] base: starting process "cd rv32f_fpu_each_a_latency/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:23:03 [rv32f_fpu_each_a_latency] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY  6:23:03 [rv32f_fpu_each_a_latency] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY  6:23:04 [rv32f_fpu_each_a_latency] base: finished (returncode=0)
+SBY  6:23:04 [rv32f_fpu_each_a_latency] prep: starting process "cd rv32f_fpu_each_a_latency/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:23:04 [rv32f_fpu_each_a_latency] prep: finished (returncode=0)
+SBY  6:23:04 [rv32f_fpu_each_a_latency] smt2: starting process "cd rv32f_fpu_each_a_latency/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:23:04 [rv32f_fpu_each_a_latency] smt2: finished (returncode=0)
+SBY  6:23:04 [rv32f_fpu_each_a_latency] engine_0: starting process "cd rv32f_fpu_each_a_latency; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 64  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:23:04 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  6:23:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assumptions in step 6..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assertions in step 6..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assumptions in step 8..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assumptions in step 9..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assertions in step 9..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assumptions in step 10..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assertions in step 10..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:01  Checking assumptions in step 11..
+SBY  6:23:06 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assertions in step 11..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assumptions in step 12..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assertions in step 12..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assumptions in step 13..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assertions in step 13..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assumptions in step 14..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:02  Checking assertions in step 14..
+SBY  6:23:07 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:03  Checking assumptions in step 15..
+SBY  6:23:08 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:03  Checking assertions in step 15..
+SBY  6:23:09 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:04  Checking assumptions in step 16..
+SBY  6:23:09 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:04  Checking assertions in step 16..
+SBY  6:23:10 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:05  Checking assumptions in step 17..
+SBY  6:23:10 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:05  Checking assertions in step 17..
+SBY  6:23:11 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:06  Checking assumptions in step 18..
+SBY  6:23:11 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:06  Checking assertions in step 18..
+SBY  6:23:12 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:07  Checking assumptions in step 19..
+SBY  6:23:12 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:07  Checking assertions in step 19..
+SBY  6:23:15 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:10  Checking assumptions in step 20..
+SBY  6:23:16 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:11  Checking assertions in step 20..
+SBY  6:23:17 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:12  Checking assumptions in step 21..
+SBY  6:23:18 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:13  Checking assertions in step 21..
+SBY  6:23:18 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:13  Checking assumptions in step 22..
+SBY  6:23:19 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:14  Checking assertions in step 22..
+SBY  6:23:20 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:15  Checking assumptions in step 23..
+SBY  6:23:21 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:16  Checking assertions in step 23..
+SBY  6:23:23 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:18  Checking assumptions in step 24..
+SBY  6:23:24 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:19  Checking assertions in step 24..
+SBY  6:23:25 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:20  Checking assumptions in step 25..
+SBY  6:23:25 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:21  Checking assertions in step 25..
+SBY  6:23:26 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:21  Checking assumptions in step 26..
+SBY  6:23:27 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:22  Checking assertions in step 26..
+SBY  6:23:29 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:24  Checking assumptions in step 27..
+SBY  6:23:30 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:25  Checking assertions in step 27..
+SBY  6:23:33 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:28  Checking assumptions in step 28..
+SBY  6:23:34 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:29  Checking assertions in step 28..
+SBY  6:23:35 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:30  Checking assumptions in step 29..
+SBY  6:23:36 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:31  Checking assertions in step 29..
+SBY  6:23:37 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:32  Checking assumptions in step 30..
+SBY  6:23:38 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:33  Checking assertions in step 30..
+SBY  6:23:40 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:35  Checking assumptions in step 31..
+SBY  6:23:41 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:36  Checking assertions in step 31..
+SBY  6:23:42 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:37  Checking assumptions in step 32..
+SBY  6:23:43 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:38  Checking assertions in step 32..
+SBY  6:23:46 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:41  Checking assumptions in step 33..
+SBY  6:23:47 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:43  Checking assertions in step 33..
+SBY  6:23:49 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:44  Checking assumptions in step 34..
+SBY  6:23:51 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:46  Checking assertions in step 34..
+SBY  6:23:53 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:48  Checking assumptions in step 35..
+SBY  6:23:54 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:50  Checking assertions in step 35..
+SBY  6:23:55 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:51  Checking assumptions in step 36..
+SBY  6:23:57 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:52  Checking assertions in step 36..
+SBY  6:24:03 [rv32f_fpu_each_a_latency] engine_0: ##   0:00:58  Checking assumptions in step 37..
+SBY  6:24:04 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:00  Checking assertions in step 37..
+SBY  6:24:08 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:03  Checking assumptions in step 38..
+SBY  6:24:10 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:05  Checking assertions in step 38..
+SBY  6:24:11 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:06  Checking assumptions in step 39..
+SBY  6:24:14 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:09  Checking assertions in step 39..
+SBY  6:24:19 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:15  Checking assumptions in step 40..
+SBY  6:24:21 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:16  Checking assertions in step 40..
+SBY  6:24:25 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:20  Checking assumptions in step 41..
+SBY  6:24:27 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:22  Checking assertions in step 41..
+SBY  6:24:30 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:25  Checking assumptions in step 42..
+SBY  6:24:32 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:27  Checking assertions in step 42..
+SBY  6:24:43 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:38  Checking assumptions in step 43..
+SBY  6:24:46 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:41  Checking assertions in step 43..
+SBY  6:24:50 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:45  Checking assumptions in step 44..
+SBY  6:24:53 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:48  Checking assertions in step 44..
+SBY  6:25:02 [rv32f_fpu_each_a_latency] engine_0: ##   0:01:57  Checking assumptions in step 45..
+SBY  6:25:05 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:00  Checking assertions in step 45..
+SBY  6:25:09 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:04  Checking assumptions in step 46..
+SBY  6:25:12 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:07  Checking assertions in step 46..
+SBY  6:25:25 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:20  Checking assumptions in step 47..
+SBY  6:25:27 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:22  Checking assertions in step 47..
+SBY  6:25:33 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:28  Checking assumptions in step 48..
+SBY  6:25:35 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:30  Checking assertions in step 48..
+SBY  6:25:50 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:45  Checking assumptions in step 49..
+SBY  6:25:53 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:48  Checking assertions in step 49..
+SBY  6:26:00 [rv32f_fpu_each_a_latency] engine_0: ##   0:02:55  Checking assumptions in step 50..
+SBY  6:26:09 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:04  Checking assertions in step 50..
+SBY  6:26:13 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:08  Checking assumptions in step 51..
+SBY  6:26:17 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:12  Checking assertions in step 51..
+SBY  6:26:36 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:31  Checking assumptions in step 52..
+SBY  6:26:39 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:34  Checking assertions in step 52..
+SBY  6:26:58 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:53  Checking assumptions in step 53..
+SBY  6:27:02 [rv32f_fpu_each_a_latency] engine_0: ##   0:03:57  Checking assertions in step 53..
+SBY  6:27:10 [rv32f_fpu_each_a_latency] engine_0: ##   0:04:05  Checking assumptions in step 54..
+SBY  6:27:14 [rv32f_fpu_each_a_latency] engine_0: ##   0:04:09  Checking assertions in step 54..
+SBY  6:27:20 [rv32f_fpu_each_a_latency] engine_0: ##   0:04:15  Checking assumptions in step 55..
+SBY  6:27:29 [rv32f_fpu_each_a_latency] engine_0: ##   0:04:24  Checking assertions in step 55..
+SBY  6:27:41 [rv32f_fpu_each_a_latency] engine_0: ##   0:04:36  Checking assumptions in step 56..
+SBY  6:27:44 [rv32f_fpu_each_a_latency] engine_0: ##   0:04:39  Checking assertions in step 56..
+SBY  6:28:08 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:03  Checking assumptions in step 57..
+SBY  6:28:12 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:07  Checking assertions in step 57..
+SBY  6:28:28 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:24  Checking assumptions in step 58..
+SBY  6:28:32 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:27  Checking assertions in step 58..
+SBY  6:28:38 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:33  Checking assumptions in step 59..
+SBY  6:28:42 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:37  Checking assertions in step 59..
+SBY  6:28:47 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:42  Checking assumptions in step 60..
+SBY  6:28:49 [rv32f_fpu_each_a_latency] engine_0: ##   0:05:44  Checking assertions in step 60..
+SBY  6:29:17 [rv32f_fpu_each_a_latency] engine_0: ##   0:06:12  Checking assumptions in step 61..
+SBY  6:29:21 [rv32f_fpu_each_a_latency] engine_0: ##   0:06:16  Checking assertions in step 61..
+SBY  6:29:55 [rv32f_fpu_each_a_latency] engine_0: ##   0:06:50  Checking assumptions in step 62..
+SBY  6:29:59 [rv32f_fpu_each_a_latency] engine_0: ##   0:06:54  Checking assertions in step 62..
+SBY  6:30:30 [rv32f_fpu_each_a_latency] engine_0: ##   0:07:25  Checking assumptions in step 63..
+SBY  6:30:38 [rv32f_fpu_each_a_latency] engine_0: ##   0:07:33  Checking assertions in step 63..
+SBY  6:31:30 [rv32f_fpu_each_a_latency] engine_0: ##   0:08:25  Status: passed
+SBY  6:31:30 [rv32f_fpu_each_a_latency] engine_0: finished (returncode=0)
+SBY  6:31:30 [rv32f_fpu_each_a_latency] engine_0: Status returned by engine: pass
+SBY  6:31:30 [rv32f_fpu_each_a_latency] summary: Elapsed clock time [H:MM:SS (secs)]: 0:08:26 (506)
+SBY  6:31:30 [rv32f_fpu_each_a_latency] summary: Elapsed process time [H:MM:SS (secs)]: 0:08:28 (508)
+SBY  6:31:30 [rv32f_fpu_each_a_latency] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY  6:31:30 [rv32f_fpu_each_a_latency] summary: engine_0 did not produce any traces
+SBY  6:31:30 [rv32f_fpu_each_a_latency] DONE (PASS, rc=0)

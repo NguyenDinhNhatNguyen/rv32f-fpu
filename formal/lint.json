@@ -1,0 +1,421 @@
+[
+ {
+  "label": "am_fpu_rm_legal",
+  "kind": "assume",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 229,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "env_rm"
+  ]
+ },
+ {
+  "label": "am_fpu_op_legal",
+  "kind": "assume",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 230,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "env_op"
+  ]
+ },
+ {
+  "label": "as_fpu_reset",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 232,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_reset"
+  ]
+ },
+ {
+  "label": "as_fpu_stable",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 233,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_stable"
+  ]
+ },
+ {
+  "label": "as_fpu_order",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 234,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_order"
+  ]
+ },
+ {
+  "label": "as_fpu_latency",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 235,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_latency"
+  ]
+ },
+ {
+  "label": "as_fpu_sgnj",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 236,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_sgnj"
+  ]
+ },
+ {
+  "label": "as_fpu_class",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 237,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_class"
+  ]
+ },
+ {
+  "label": "as_fpu_compare",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 238,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_compare"
+  ]
+ },
+ {
+  "label": "as_fpu_minmax",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 239,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_minmax"
+  ]
+ },
+ {
+  "label": "as_fpu_nan",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 240,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_nan"
+  ]
+ },
+ {
+  "label": "as_fpu_invalid",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 241,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_invalid"
+  ]
+ },
+ {
+  "label": "as_fpu_divzero",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 242,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_divzero"
+  ]
+ },
+ {
+  "label": "as_fpu_cvt_f2i",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 243,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_cvt_f2i"
+  ]
+ },
+ {
+  "label": "as_fpu_cvt_i2f",
+  "kind": "assert",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 244,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "ok_cvt_i2f"
+  ]
+ },
+ {
+  "label": "c_fpu_reset",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 246,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "rst_ni",
+   "rst_q"
+  ]
+ },
+ {
+  "label": "c_fpu_stable",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 247,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "rst_q",
+   "stall_q",
+   "valid_o"
+  ]
+ },
+ {
+  "label": "c_fpu_order",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 248,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "out_take",
+   "q_cnt"
+  ]
+ },
+ {
+  "label": "c_fpu_latency",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 249,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "lat_div",
+   "lat_live",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_lat_div",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 250,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "lat_div",
+   "lat_live",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_sgnj",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 251,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "a_nan",
+   "clk_i",
+   "fpu_pkg",
+   "op",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_class",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 252,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "a",
+   "clk_i",
+   "f_sub",
+   "fpu_pkg",
+   "op",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_compare",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 253,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "a_snan",
+   "clk_i",
+   "fpu_pkg",
+   "op",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_minmax",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 254,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "a",
+   "b",
+   "clk_i",
+   "f_zero",
+   "fpu_pkg",
+   "op",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_nan",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 255,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "c_nan",
+   "clk_i",
+   "is_fma",
+   "mul_inv",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_invalid",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 256,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "fpu_pkg",
+   "inv",
+   "op",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_divzero",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 257,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "a_inf",
+   "a_nan",
+   "a_zero",
+   "b_zero",
+   "clk_i",
+   "fpu_pkg",
+   "op",
+   "out_take"
+  ]
+ },
+ {
+  "label": "c_fpu_cvt_f2i",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 258,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "fpu_pkg",
+   "op",
+   "out_take",
+   "w_big_neg"
+  ]
+ },
+ {
+  "label": "c_fpu_cvt_i2f",
+  "kind": "cover",
+  "file": "formal/rv32f_fpu_formal.sv",
+  "line": 259,
+  "clocks": [
+   "posedge clk_i"
+  ],
+  "signals": [
+   "clk_i",
+   "fpu_pkg",
+   "i_mag",
+   "i_neg",
+   "op",
+   "out_take"
+  ]
+ }
+]

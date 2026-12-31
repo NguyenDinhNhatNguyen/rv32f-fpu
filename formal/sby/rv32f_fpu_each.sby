@@ -1,0 +1,64 @@
+# One BMC task per assertion (plan section 9); depth 64 for latency and divzero.
+[tasks]
+a_reset
+a_stable
+a_order
+a_latency
+a_sgnj
+a_class
+a_compare
+a_minmax
+a_nan
+a_invalid
+a_divzero
+a_cvt_f2i
+a_cvt_i2f
+
+[options]
+mode bmc
+a_reset: depth 20
+a_stable: depth 20
+a_order: depth 20
+a_latency: depth 64
+a_sgnj: depth 20
+a_class: depth 20
+a_compare: depth 20
+a_minmax: depth 20
+a_nan: depth 20
+a_invalid: depth 20
+a_divzero: depth 64
+a_cvt_f2i: depth 20
+a_cvt_i2f: depth 20
+multiclock off
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -formal -sv -DFV_SBY fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_fma_special.sv fpu_norm_ctrl.sv fpu_norm_shift.sv fpu_divsqrt.sv rv32f_fpu.sv rv32f_fpu_formal.sv
+prep -top rv32f_fpu_fv_top
+a_reset: chformal -remove -assert */c:* */c:as_fpu_reset %d
+a_stable: chformal -remove -assert */c:* */c:as_fpu_stable %d
+a_order: chformal -remove -assert */c:* */c:as_fpu_order %d
+a_latency: chformal -remove -assert */c:* */c:as_fpu_latency %d
+a_sgnj: chformal -remove -assert */c:* */c:as_fpu_sgnj %d
+a_class: chformal -remove -assert */c:* */c:as_fpu_class %d
+a_compare: chformal -remove -assert */c:* */c:as_fpu_compare %d
+a_minmax: chformal -remove -assert */c:* */c:as_fpu_minmax %d
+a_nan: chformal -remove -assert */c:* */c:as_fpu_nan %d
+a_invalid: chformal -remove -assert */c:* */c:as_fpu_invalid %d
+a_divzero: chformal -remove -assert */c:* */c:as_fpu_divzero %d
+a_cvt_f2i: chformal -remove -assert */c:* */c:as_fpu_cvt_f2i %d
+a_cvt_i2f: chformal -remove -assert */c:* */c:as_fpu_cvt_i2f %d
+async2sync
+
+[files]
+../../rtl/fpu_pkg.sv
+../../rtl/fpu_classify.sv
+../../rtl/fpu_direct.sv
+../../rtl/fpu_fma_special.sv
+../../rtl/fpu_norm_ctrl.sv
+../../rtl/fpu_norm_shift.sv
+../../rtl/fpu_divsqrt.sv
+../../rtl/rv32f_fpu.sv
+../rv32f_fpu_formal.sv

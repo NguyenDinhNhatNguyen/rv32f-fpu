@@ -1,0 +1,104 @@
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Removing directory '<repo>/formal/sby/rv32f_fpu_prove_a_order'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_pkg.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_classify.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_direct.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_fma_special.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_norm_ctrl.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_norm_shift.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/fpu_divsqrt.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/rv32f_fpu.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_prove_a_order/src/rv32f_fpu_formal.sv'.
+SBY  7:32:22 [rv32f_fpu_prove_a_order] engine_0: smtbmc bitwuzla
+SBY  7:32:22 [rv32f_fpu_prove_a_order] base: starting process "cd rv32f_fpu_prove_a_order/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:32:23 [rv32f_fpu_prove_a_order] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY  7:32:23 [rv32f_fpu_prove_a_order] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY  7:32:24 [rv32f_fpu_prove_a_order] base: finished (returncode=0)
+SBY  7:32:24 [rv32f_fpu_prove_a_order] prep: starting process "cd rv32f_fpu_prove_a_order/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:32:24 [rv32f_fpu_prove_a_order] prep: finished (returncode=0)
+SBY  7:32:24 [rv32f_fpu_prove_a_order] smt2: starting process "cd rv32f_fpu_prove_a_order/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:32:24 [rv32f_fpu_prove_a_order] smt2: finished (returncode=0)
+SBY  7:32:24 [rv32f_fpu_prove_a_order] engine_0.basecase: starting process "cd rv32f_fpu_prove_a_order; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:32:24 [rv32f_fpu_prove_a_order] engine_0.induction: starting process "cd rv32f_fpu_prove_a_order; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  7:32:25 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assertions in step 2..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assumptions in step 3..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assertions in step 3..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:01  Trying induction in step 17..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assumptions in step 4..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assertions in step 4..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assumptions in step 5..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:01  Trying induction in step 16..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assertions in step 5..
+SBY  7:32:26 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:01  Checking assumptions in step 6..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:02  Trying induction in step 15..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:02  Checking assertions in step 6..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:02  Checking assumptions in step 7..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:02  Trying induction in step 14..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:02  Checking assertions in step 7..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:02  Checking assumptions in step 8..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:02  Checking assertions in step 8..
+SBY  7:32:27 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:02  Trying induction in step 13..
+SBY  7:32:28 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:02  Checking assumptions in step 9..
+SBY  7:32:28 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:03  Trying induction in step 12..
+SBY  7:32:28 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:03  Checking assertions in step 9..
+SBY  7:32:28 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:03  Checking assumptions in step 10..
+SBY  7:32:28 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:03  Trying induction in step 11..
+SBY  7:32:28 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:03  Checking assertions in step 10..
+SBY  7:32:29 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:04  Trying induction in step 10..
+SBY  7:32:29 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:04  Checking assumptions in step 11..
+SBY  7:32:29 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:04  Checking assertions in step 11..
+SBY  7:32:29 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:04  Trying induction in step 9..
+SBY  7:32:29 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:04  Checking assumptions in step 12..
+SBY  7:32:30 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:05  Trying induction in step 8..
+SBY  7:32:30 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:05  Checking assertions in step 12..
+SBY  7:32:30 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:05  Trying induction in step 7..
+SBY  7:32:30 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:05  Checking assumptions in step 13..
+SBY  7:32:30 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:05  Trying induction in step 6..
+SBY  7:32:31 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:05  Checking assertions in step 13..
+SBY  7:32:31 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:05  Trying induction in step 5..
+SBY  7:32:31 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:06  Trying induction in step 4..
+SBY  7:32:31 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:06  Trying induction in step 3..
+SBY  7:32:31 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:06  Trying induction in step 2..
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:07  Checking assumptions in step 14..
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:07  Trying induction in step 1..
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:07  Checking assertions in step 14..
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:07  Trying induction in step 0..
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:07  Temporal induction failed!
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:07  Assert failed in rv32f_fpu_fv_top.u_mon: as_fpu_order
+SBY  7:32:32 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:07  Writing trace to VCD file: engine_0/trace_induct.vcd
+SBY  7:32:33 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:08  Checking assumptions in step 15..
+SBY  7:32:33 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:08  Checking assertions in step 15..
+SBY  7:32:34 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:09  Checking assumptions in step 16..
+SBY  7:32:35 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:10  Checking assertions in step 16..
+SBY  7:32:37 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:12  Checking assumptions in step 17..
+SBY  7:32:38 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:13  Checking assertions in step 17..
+SBY  7:32:42 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:17  Checking assumptions in step 18..
+SBY  7:32:43 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:18  Checking assertions in step 18..
+SBY  7:32:46 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:21  Writing trace to Verilog testbench: engine_0/trace_induct_tb.v
+SBY  7:32:46 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:21  Writing trace to constraints file: engine_0/trace_induct.smtc
+SBY  7:32:46 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:21  Writing trace to Yosys witness file: engine_0/trace_induct.yw
+SBY  7:32:47 [rv32f_fpu_prove_a_order] engine_0.induction: ##   0:00:22  Status: failed
+SBY  7:32:47 [rv32f_fpu_prove_a_order] engine_0.induction: finished (returncode=1)
+SBY  7:32:47 [rv32f_fpu_prove_a_order] engine_0.induction: Status returned by engine for induction: FAIL
+SBY  7:32:50 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:25  Checking assumptions in step 19..
+SBY  7:32:51 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:26  Checking assertions in step 19..
+SBY  7:33:04 [rv32f_fpu_prove_a_order] engine_0.basecase: ##   0:00:39  Status: passed
+SBY  7:33:04 [rv32f_fpu_prove_a_order] engine_0.basecase: finished (returncode=0)
+SBY  7:33:04 [rv32f_fpu_prove_a_order] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:33:04 [rv32f_fpu_prove_a_order] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:41 (41)
+SBY  7:33:04 [rv32f_fpu_prove_a_order] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:05 (65)
+SBY  7:33:04 [rv32f_fpu_prove_a_order] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY  7:33:04 [rv32f_fpu_prove_a_order] summary: engine_0 (smtbmc bitwuzla) returned FAIL for induction
+SBY  7:33:04 [rv32f_fpu_prove_a_order] summary: counterexample trace [induction]: rv32f_fpu_prove_a_order/engine_0/trace_induct.vcd
+SBY  7:33:04 [rv32f_fpu_prove_a_order] summary:   failed assertion rv32f_fpu_fv_top.u_mon.as_fpu_order at rv32f_fpu_formal.sv:286.7-286.40
+SBY  7:33:04 [rv32f_fpu_prove_a_order] DONE (UNKNOWN, rc=4)
+SBY  7:33:04 The following tasks failed: ['a_order']

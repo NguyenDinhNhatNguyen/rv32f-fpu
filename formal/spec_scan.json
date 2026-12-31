@@ -1,0 +1,12 @@
+[
+ {
+  "category": "Relative timing without a bound",
+  "severity": "Major",
+  "line": 67,
+  "excerpt": "There is no input to cancel an operation in flight. The core must resolve the dynamic rounding mode (`rm` = 111) from `frm`, and trap on the reserved values, before issuing.",
+  "extra": "",
+  "why": "A property needs an exact cycle count or a finite range (##N, ##[m:n]) after the trigger; words such as 'after', 'response' or 'latency' without a number cannot be written as a finite sequence.",
+  "risk": "The property is written with a guessed delay: a correct design with a different latency fails it, or a wide guessed range passes a design that is too slow (the latency requirement is not checked).",
+  "request": "Give the latency as an exact number of cycles or as a minimum and maximum, for each condition that changes it (back-pressure, wait states, first transfer)."
+ }
+]

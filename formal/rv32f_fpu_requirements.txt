@@ -1,0 +1,13 @@
+REQ-RST-01
+REQ-IF-01
+REQ-IF-02
+REQ-LAT-01
+REQ-ISA-SGNJ
+REQ-ISA-CLASS
+REQ-ISA-CMP
+REQ-ISA-MINMAX
+REQ-NAN
+REQ-FLAGS
+REQ-CVT
+REQ-ARITH | Not required (confirmed by user, 2026-12-26): SR-005 interim accepted, no IEEE 754 reference; covered by TestFloat
+REQ-UF | Not required (confirmed by user, 2026-12-26): SR-005 interim accepted, needs rounding reference; covered by TestFloat

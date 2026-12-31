@@ -1,0 +1,34 @@
+# One k-induction task per control assertion (plan section 9).
+[tasks]
+a_reset
+a_stable
+a_order
+
+[options]
+mode prove
+a_reset: depth 20
+a_stable: depth 20
+a_order: depth 20
+multiclock off
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -formal -sv -DFV_SBY fpu_pkg.sv fpu_classify.sv fpu_direct.sv fpu_fma_special.sv fpu_norm_ctrl.sv fpu_norm_shift.sv fpu_divsqrt.sv rv32f_fpu.sv rv32f_fpu_formal.sv
+prep -top rv32f_fpu_fv_top
+a_reset: chformal -remove -assert */c:* */c:as_fpu_reset %d
+a_stable: chformal -remove -assert */c:* */c:as_fpu_stable %d
+a_order: chformal -remove -assert */c:* */c:as_fpu_order %d
+async2sync
+
+[files]
+../../rtl/fpu_pkg.sv
+../../rtl/fpu_classify.sv
+../../rtl/fpu_direct.sv
+../../rtl/fpu_fma_special.sv
+../../rtl/fpu_norm_ctrl.sv
+../../rtl/fpu_norm_shift.sv
+../../rtl/fpu_divsqrt.sv
+../../rtl/rv32f_fpu.sv
+../rv32f_fpu_formal.sv

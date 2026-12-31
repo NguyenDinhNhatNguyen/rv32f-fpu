@@ -1,0 +1,7 @@
+{
+ "plan": "rv32f_fpu_formal_test_plan.md",
+ "plan_sha256": "4e2a67a5a89eb7f35ad132dab1d3497096a7b172c2a0922135a74340bcc2c0e8",
+ "approved_by": "Nguy\u1ec5n \u0110\u00ecnh Nh\u1eadt Nguy\u00ean",
+ "date": "2026-12-31",
+ "statement": "Duy\u1ec7t (2026-12-31), Event Mask profile confirmed"
+}

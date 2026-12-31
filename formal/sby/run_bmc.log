@@ -1,0 +1,72 @@
+SBY  0:13:21 [rv32f_fpu_bmc] Removing directory '<repo>/formal/sby/rv32f_fpu_bmc'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_pkg.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_classify.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_direct.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_fma_special.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_norm_ctrl.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_norm_shift.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/fpu_divsqrt.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/rv32f_fpu.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_bmc/src/rv32f_fpu_formal.sv'.
+SBY  0:13:21 [rv32f_fpu_bmc] engine_0: smtbmc bitwuzla
+SBY  0:13:22 [rv32f_fpu_bmc] base: starting process "cd rv32f_fpu_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  0:13:22 [rv32f_fpu_bmc] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY  0:13:22 [rv32f_fpu_bmc] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY  0:13:23 [rv32f_fpu_bmc] base: finished (returncode=0)
+SBY  0:13:23 [rv32f_fpu_bmc] prep: starting process "cd rv32f_fpu_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY  0:13:24 [rv32f_fpu_bmc] prep: finished (returncode=0)
+SBY  0:13:24 [rv32f_fpu_bmc] smt2: starting process "cd rv32f_fpu_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  0:13:24 [rv32f_fpu_bmc] smt2: finished (returncode=0)
+SBY  0:13:24 [rv32f_fpu_bmc] engine_0: starting process "cd rv32f_fpu_bmc; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  0:13:24 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  0:13:24 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  0:13:24 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assumptions in step 4..
+SBY  0:13:25 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assertions in step 4..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assumptions in step 5..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assertions in step 5..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assumptions in step 6..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assertions in step 6..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:02  Checking assertions in step 7..
+SBY  0:13:26 [rv32f_fpu_bmc] engine_0: ##   0:00:02  Checking assumptions in step 8..
+SBY  0:13:27 [rv32f_fpu_bmc] engine_0: ##   0:00:02  Checking assertions in step 8..
+SBY  0:13:28 [rv32f_fpu_bmc] engine_0: ##   0:00:04  Checking assumptions in step 9..
+SBY  0:13:28 [rv32f_fpu_bmc] engine_0: ##   0:00:04  Checking assertions in step 9..
+SBY  0:13:32 [rv32f_fpu_bmc] engine_0: ##   0:00:07  Checking assumptions in step 10..
+SBY  0:13:32 [rv32f_fpu_bmc] engine_0: ##   0:00:07  Checking assertions in step 10..
+SBY  0:13:38 [rv32f_fpu_bmc] engine_0: ##   0:00:14  Checking assumptions in step 11..
+SBY  0:13:39 [rv32f_fpu_bmc] engine_0: ##   0:00:14  Checking assertions in step 11..
+SBY  0:13:49 [rv32f_fpu_bmc] engine_0: ##   0:00:25  Checking assumptions in step 12..
+SBY  0:13:50 [rv32f_fpu_bmc] engine_0: ##   0:00:25  Checking assertions in step 12..
+SBY  0:14:05 [rv32f_fpu_bmc] engine_0: ##   0:00:41  Checking assumptions in step 13..
+SBY  0:14:06 [rv32f_fpu_bmc] engine_0: ##   0:00:41  Checking assertions in step 13..
+SBY  0:14:39 [rv32f_fpu_bmc] engine_0: ##   0:01:14  Checking assumptions in step 14..
+SBY  0:14:39 [rv32f_fpu_bmc] engine_0: ##   0:01:15  Checking assertions in step 14..
+SBY  0:15:35 [rv32f_fpu_bmc] engine_0: ##   0:02:11  Checking assumptions in step 15..
+SBY  0:15:36 [rv32f_fpu_bmc] engine_0: ##   0:02:11  Checking assertions in step 15..
+SBY  0:16:36 [rv32f_fpu_bmc] engine_0: ##   0:03:11  waiting for solver (1 minute)
+SBY  0:19:03 [rv32f_fpu_bmc] engine_0: ##   0:05:38  Checking assumptions in step 16..
+SBY  0:19:04 [rv32f_fpu_bmc] engine_0: ##   0:05:39  Checking assertions in step 16..
+SBY  0:20:04 [rv32f_fpu_bmc] engine_0: ##   0:06:39  waiting for solver (1 minute)
+SBY  0:24:04 [rv32f_fpu_bmc] engine_0: ##   0:10:39  waiting for solver (5 minutes)
+SBY  0:24:13 [rv32f_fpu_bmc] engine_0: ##   0:10:49  Checking assumptions in step 17..
+SBY  0:24:14 [rv32f_fpu_bmc] engine_0: ##   0:10:50  Checking assertions in step 17..
+SBY  0:25:14 [rv32f_fpu_bmc] engine_0: ##   0:11:50  waiting for solver (1 minute)
+SBY  0:29:14 [rv32f_fpu_bmc] engine_0: ##   0:15:50  waiting for solver (5 minutes)
+SBY  0:34:14 [rv32f_fpu_bmc] engine_0: ##   0:20:50  waiting for solver (10 minutes)
+SBY  0:36:13 [rv32f_fpu_bmc] engine_0: ##   0:22:49  Checking assumptions in step 18..
+SBY  0:36:14 [rv32f_fpu_bmc] engine_0: ##   0:22:49  Checking assertions in step 18..
+SBY  0:37:14 [rv32f_fpu_bmc] engine_0: ##   0:23:49  waiting for solver (1 minute)
+SBY  0:41:14 [rv32f_fpu_bmc] engine_0: ##   0:27:49  waiting for solver (5 minutes)
+SBY  0:46:14 [rv32f_fpu_bmc] engine_0: ##   0:32:49  waiting for solver (10 minutes)
+SBY  0:51:14 [rv32f_fpu_bmc] engine_0: ##   0:37:49  waiting for solver (15 minutes)
+SBY  1:06:14 [rv32f_fpu_bmc] engine_0: ##   0:52:49  waiting for solver (30 minutes)
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY  1:13:21 [rv32f_fpu_bmc] engine_0: terminating process

@@ -1,0 +1,76 @@
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Removing directory '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_pkg.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_pkg.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_classify.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_classify.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_direct.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_direct.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_fma_special.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_fma_special.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_norm_ctrl.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_norm_ctrl.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_norm_shift.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_norm_shift.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/fpu_divsqrt.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/fpu_divsqrt.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../../rtl/rv32f_fpu.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/rv32f_fpu.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] Copy '<repo>/formal/sby/../rv32f_fpu_formal.sv' to '<repo>/formal/sby/rv32f_fpu_each_a_cvt_i2f/src/rv32f_fpu_formal.sv'.
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] engine_0: smtbmc bitwuzla
+SBY  6:31:51 [rv32f_fpu_each_a_cvt_i2f] base: starting process "cd rv32f_fpu_each_a_cvt_i2f/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:31:52 [rv32f_fpu_each_a_cvt_i2f] base: Warning: Replacing memory \block_low with list of registers. See fpu_norm_ctrl.sv:49
+SBY  6:31:52 [rv32f_fpu_each_a_cvt_i2f] base: Warning: Replacing memory \low with list of registers. See fpu_norm_ctrl.sv:41
+SBY  6:31:52 [rv32f_fpu_each_a_cvt_i2f] base: finished (returncode=0)
+SBY  6:31:52 [rv32f_fpu_each_a_cvt_i2f] prep: starting process "cd rv32f_fpu_each_a_cvt_i2f/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] prep: finished (returncode=0)
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] smt2: starting process "cd rv32f_fpu_each_a_cvt_i2f/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] smt2: finished (returncode=0)
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] engine_0: starting process "cd rv32f_fpu_each_a_cvt_i2f; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:31:53 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:01  Checking assertions in step 6..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY  6:31:54 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:01  Checking assumptions in step 8..
+SBY  6:31:55 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY  6:31:55 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:02  Checking assumptions in step 9..
+SBY  6:31:55 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:02  Checking assertions in step 9..
+SBY  6:31:57 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:03  Checking assumptions in step 10..
+SBY  6:31:57 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:03  Checking assertions in step 10..
+SBY  6:31:59 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:06  Checking assumptions in step 11..
+SBY  6:32:00 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:06  Checking assertions in step 11..
+SBY  6:32:04 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:11  Checking assumptions in step 12..
+SBY  6:32:05 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:11  Checking assertions in step 12..
+SBY  6:32:15 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:21  Checking assumptions in step 13..
+SBY  6:32:15 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:22  Checking assertions in step 13..
+SBY  6:32:37 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:44  Checking assumptions in step 14..
+SBY  6:32:38 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:00:44  Checking assertions in step 14..
+SBY  6:33:30 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:01:37  Checking assumptions in step 15..
+SBY  6:33:31 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:01:37  Checking assertions in step 15..
+SBY  6:34:31 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:02:37  waiting for solver (1 minute)
+SBY  6:35:32 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:03:39  Checking assumptions in step 16..
+SBY  6:35:33 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:03:40  Checking assertions in step 16..
+SBY  6:36:33 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:04:40  waiting for solver (1 minute)
+SBY  6:40:02 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:08:08  Checking assumptions in step 17..
+SBY  6:40:03 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:08:09  Checking assertions in step 17..
+SBY  6:41:03 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:09:09  waiting for solver (1 minute)
+SBY  6:45:03 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:13:09  waiting for solver (5 minutes)
+SBY  6:50:03 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:18:09  waiting for solver (10 minutes)
+SBY  6:51:35 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:19:41  Checking assumptions in step 18..
+SBY  6:51:36 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:19:42  Checking assertions in step 18..
+SBY  6:52:36 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:20:42  waiting for solver (1 minute)
+SBY  6:56:36 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:24:42  waiting for solver (5 minutes)
+SBY  7:01:36 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:29:42  waiting for solver (10 minutes)
+SBY  7:06:36 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:34:42  waiting for solver (15 minutes)
+SBY  7:08:21 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:36:28  Checking assumptions in step 19..
+SBY  7:08:22 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:36:29  Checking assertions in step 19..
+SBY  7:09:22 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:37:29  waiting for solver (1 minute)
+SBY  7:13:22 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:41:29  waiting for solver (5 minutes)
+SBY  7:18:22 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:46:29  waiting for solver (10 minutes)
+SBY  7:23:22 [rv32f_fpu_each_a_cvt_i2f] engine_0: ##   0:51:29  waiting for solver (15 minutes)
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY  7:31:51 [rv32f_fpu_each_a_cvt_i2f] engine_0: terminating process
