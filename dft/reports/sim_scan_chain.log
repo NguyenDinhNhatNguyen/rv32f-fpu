@@ -1,0 +1,4 @@
+shift test: 2064 bits checked on 2 chains of 344, 0 mismatches
+capture test: 0 X/Z bits shifted out of 688
+SCAN CHAIN TEST PASS
+tb/tb_scan_chain.sv:89: $finish called at 172200000 (1ps)

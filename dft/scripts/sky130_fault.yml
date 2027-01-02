@@ -1,0 +1,14 @@
+# Fault SCL config for sky130_fd_sc_hd (format copied from Fault's Tech/*/config.yml).
+# Flop kinds present in build/fpu_scan.v: sdfxtp_1, sdfrtp_1, sdfstp_2 (all have D, Q, CLK).
+dffMatches:
+  - name: sky130_fd_sc_hd__sdf*
+    d: D
+    q: Q
+    clk: CLK
+muxInfo:
+  name: sky130_fd_sc_hd__mux2_1
+  a: A1 # selected when S = 1
+  b: A0
+  s: S
+  "y": "X"
+  invertedOutput: false

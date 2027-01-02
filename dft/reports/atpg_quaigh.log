@@ -1,0 +1,4 @@
+Analyzing network with 804 inputs, 734 outputs, 43751 gates, 218398 possible faults, 55702 unique faults
+Generated 384 random patterns, detecting 43577/55702 faults (78.23% coverage)
+Generated 57408 patterns total, detecting 54331/55702 faults (97.54% coverage)
+Kept 2057 patterns, detecting 54331/55702 faults (97.54% coverage)

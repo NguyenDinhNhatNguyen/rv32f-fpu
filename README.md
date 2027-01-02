@@ -112,6 +112,8 @@ Cells and flip-flops include the wrapper that registers the ports. These are pla
 
 Physical design (sky130): RTL to GDS on sky130hd with OpenROAD-flow-scripts, clean in ss/tt/ff at 16.5 ns (60.6 MHz), DRC and LVS clean. See [`pd/README.md`](pd/README.md).
 
+Design for test (sky130): full scan, 688 of 688 flops on 2 chains of 344, scan-chain test and functional equivalence pass, 97.54 % stuck-at coverage on Quaigh's fault model (2057 patterns). See [`dft/README.md`](dft/README.md).
+
 ## Running
 
 Ubuntu 24.04:

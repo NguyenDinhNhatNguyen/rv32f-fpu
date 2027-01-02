@@ -1,0 +1,12 @@
+Network stats:
+Stats:
+  Inputs: 804
+  Outputs: 734
+  Gates: 21742
+  And: 21697
+      2: 21697
+  Not: 22007
+  Buf: 45
+
+
+

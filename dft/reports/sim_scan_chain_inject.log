@@ -1,0 +1,5 @@
+SHIFT MISMATCH chain 0 bit 123: got 1 exp 0
+shift test: 2064 bits checked on 2 chains of 344, 1 mismatches
+capture test: 0 X/Z bits shifted out of 688
+SCAN CHAIN TEST FAIL
+tb/tb_scan_chain.sv:89: $finish called at 172200000 (1ps)

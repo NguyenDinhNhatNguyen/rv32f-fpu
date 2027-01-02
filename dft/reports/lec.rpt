@@ -1,0 +1,9 @@
+Yosys 0.68
+Found 35821 unproven $equiv cells (35254 groups) in equiv:
+Proved 35821 previously unproven $equiv cells.
+No selected unproven $equiv cells found in equiv.
+Proved 0 previously unproven $equiv cells.
+Found 35821 $equiv cells in equiv:
+  Of those cells 35821 are proven and 0 are unproven.
+  Equivalence successfully proven!
+End of script. Logfile hash: 8e30dff367, time: 803.91s, user: 771.99s, system: 3.58s, MEM: 540.71 MB peak

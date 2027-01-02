@@ -1,0 +1,14 @@
+DFT testability lint - top rv32f_fpu
+flop cells: 88 (688 bits); types: $adff 7, $dff 81
+yosys check: Found and reported 0 problems
+
+PASS       Every flop scannable
+PASS       Clock from top pin clk_i (no gating, no derived clock)
+PASS       Single clock edge (posedge)
+PASS       Async set/reset only from top pin rst_ni
+PASS       No latches
+PASS       No combinational loops / multiple drivers (yosys check)
+PASS       No tri-states
+PASS       No memories to wrap (MBIST)
+
+rules failed: 0 of 8
