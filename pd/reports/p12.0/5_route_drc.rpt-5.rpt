@@ -1,0 +1,123 @@
+violation type: Metal Spacing
+	srcs: net:net880
+	bbox = (43.2000, 286.2400) - (43.3100, 286.3200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net880
+	bbox = (43.3450, 286.2400) - (43.6300, 286.3350) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (86.7800, 257.4300) - (86.7850, 257.4800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (86.7850, 257.4300) - (86.9300, 257.4800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02837_
+	bbox = (87.9750, 237.7700) - (88.0950, 237.9450) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02837_
+	bbox = (87.9750, 237.8150) - (88.0200, 237.9450) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (88.0200, 238.0000) - (88.3850, 238.1000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (88.0950, 238.0000) - (88.3850, 238.1000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:u_divsqrt.div_q\[11\]
+	bbox = (88.3850, 237.7700) - (88.4800, 237.8750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:u_divsqrt.div_q\[11\]
+	bbox = (88.3850, 237.8150) - (88.4800, 237.8750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net1117 net:u_divsqrt.div_q\[11\]
+	bbox = (88.8650, 237.6900) - (88.9400, 237.8750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net1117 net:u_divsqrt.div_q\[11\]
+	bbox = (88.8650, 237.6900) - (88.9400, 237.9000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net1117 net:u_divsqrt.div_q\[11\]
+	bbox = (88.8650, 237.7150) - (88.9400, 237.8750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net1117 net:u_divsqrt.div_q\[11\]
+	bbox = (88.8650, 237.7150) - (88.9400, 237.9000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:net1117
+	bbox = (89.3450, 237.7150) - (89.4000, 237.9000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:net1117
+	bbox = (89.3450, 237.7150) - (89.4000, 237.9450) on Layer met1
+violation type: Metal Spacing
+	srcs: net:u_divsqrt.div_q\[8\]
+	bbox = (111.2500, 238.0000) - (111.4750, 238.1000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02857_
+	bbox = (127.9500, 237.9200) - (127.9950, 238.0400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02857_
+	bbox = (127.9950, 237.6900) - (128.1000, 237.9200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02857_
+	bbox = (127.9950, 237.7000) - (128.1000, 237.9200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02857_
+	bbox = (127.9950, 237.7150) - (128.1000, 237.9200) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (128.1000, 237.9350) - (128.2700, 238.0400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (128.1850, 237.9450) - (128.2700, 238.0400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02887_
+	bbox = (130.3250, 251.8100) - (130.3500, 251.9000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net937 net:_02887_
+	bbox = (130.3250, 251.8100) - (130.3500, 251.9100) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_00841_
+	bbox = (206.9300, 131.9750) - (206.9850, 132.2050) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_00841_
+	bbox = (206.9300, 132.0150) - (206.9850, 132.1600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_00841_ net:_00864_
+	bbox = (207.2750, 132.0500) - (207.3650, 132.1900) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_00841_ net:_00864_
+	bbox = (207.3000, 132.0500) - (207.3650, 132.1550) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_00841_ net:_00864_
+	bbox = (207.3000, 132.0500) - (207.3650, 132.1600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net875 net:_07467_
+	bbox = (424.3400, 292.1700) - (424.4450, 292.3600) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net875
+	bbox = (424.4500, 292.4000) - (424.5900, 292.5000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net875
+	bbox = (424.4500, 292.4000) - (424.7300, 292.5000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net880
+	bbox = (42.4800, 286.2700) - (42.6800, 286.3800) on Layer met2
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (128.0400, 237.9650) - (128.2400, 238.0100) on Layer met2
+violation type: Metal Spacing
+	srcs: net:net937
+	bbox = (128.1300, 237.9650) - (128.2400, 238.0100) on Layer met2
+violation type: Short
+	srcs: net:_03084_ net:u_divsqrt.rem_q\[11\]
+	bbox = (92.5450, 232.3300) - (92.8350, 232.4600) on Layer met1
+violation type: Short
+	srcs: net:_03084_ net:u_divsqrt.rem_q\[11\]
+	bbox = (92.6200, 232.3300) - (92.7600, 232.4600) on Layer met1
+violation type: Short
+	srcs: net:_04667_ net:VSS
+	bbox = (238.4700, 241.8400) - (238.6100, 242.3200) on Layer met1
+violation type: Short
+	srcs: net:_04668_ net:_04673_
+	bbox = (238.4700, 243.8800) - (238.6100, 244.0200) on Layer met1
+violation type: Short
+	srcs: net:net875 net:_07469_
+	bbox = (423.4900, 292.8400) - (423.6300, 292.9800) on Layer met1

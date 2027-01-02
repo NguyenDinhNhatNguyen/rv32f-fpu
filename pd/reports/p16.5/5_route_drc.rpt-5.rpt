@@ -1,0 +1,12 @@
+violation type: Metal Spacing
+	srcs: net:net571
+	bbox = (339.5400, 197.5950) - (339.5500, 197.8250) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_01818_
+	bbox = (361.1850, 215.8600) - (361.4750, 215.9550) on Layer met1
+violation type: Short
+	srcs: net:_01819_ net:_01821_
+	bbox = (363.1250, 208.2100) - (363.2650, 208.3200) on Layer met1
+violation type: Short
+	srcs: net:_01819_ net:_01821_
+	bbox = (363.1250, 208.2100) - (363.2650, 208.3500) on Layer met1

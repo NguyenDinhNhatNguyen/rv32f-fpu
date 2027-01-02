@@ -110,6 +110,8 @@ Lattice ECP5-25F, speed grade 6, Yosys 0.33 and nextpnr 0.6, ports registered (`
 
 Cells and flip-flops include the wrapper that registers the ports. These are place-and-route estimates, not board measurements. The first version had 4 stages and reached 32 MHz, because leading-zero count, exponent compare and shift were in one cycle. The slowest path now is the addend shift in S2.
 
+Physical design (sky130): RTL to GDS on sky130hd with OpenROAD-flow-scripts, clean in ss/tt/ff at 16.5 ns (60.6 MHz), DRC and LVS clean. See [`pd/README.md`](pd/README.md).
+
 ## Running
 
 Ubuntu 24.04:

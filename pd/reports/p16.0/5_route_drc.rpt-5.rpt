@@ -1,0 +1,51 @@
+violation type: Metal Spacing
+	srcs: net:_03490_
+	bbox = (48.9200, 384.4400) - (49.0600, 384.5650) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_03490_
+	bbox = (48.9200, 384.4400) - (49.1200, 384.5650) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_03488_
+	bbox = (49.3050, 385.5050) - (49.5950, 385.6000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net888
+	bbox = (372.6700, 267.8800) - (372.9150, 267.9750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_01941_ net:_05244_
+	bbox = (374.6000, 360.3450) - (374.7400, 360.4500) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_01941_ net:_05244_
+	bbox = (374.6000, 360.3450) - (374.8150, 360.4500) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_01941_ net:_05244_
+	bbox = (374.6000, 360.3450) - (374.8150, 360.4550) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_02494_
+	bbox = (377.6000, 262.8600) - (377.7300, 262.8750) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_05244_ net:_05969_
+	bbox = (377.7900, 360.8100) - (377.9600, 360.8400) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_05703_
+	bbox = (398.7500, 194.0400) - (398.9350, 194.1700) on Layer met1
+violation type: Metal Spacing
+	srcs: net:mag4_q\[5\]
+	bbox = (380.9500, 186.4750) - (380.9700, 186.7300) on Layer met2
+violation type: Short
+	srcs: net:_05244_ net:_05969_
+	bbox = (377.8200, 360.8400) - (377.9600, 360.9800) on Layer met1
+violation type: Short
+	srcs: net:_05703_ net:_07559_
+	bbox = (398.7500, 194.2500) - (398.8900, 194.3900) on Layer met1
+violation type: Short
+	srcs: net:_05703_ net:_07559_
+	bbox = (398.7500, 194.2500) - (398.8900, 194.4000) on Layer met1
+violation type: Short
+	srcs: net:_05703_ net:_07559_
+	bbox = (398.7500, 194.2500) - (398.9350, 194.3900) on Layer met1
+violation type: Short
+	srcs: net:net850 net:_05955_
+	bbox = (378.2800, 359.3900) - (378.4200, 359.7100) on Layer met2
+violation type: Short
+	srcs: net:net850 net:_05955_
+	bbox = (378.2800, 359.4800) - (378.4200, 359.6200) on Layer met2

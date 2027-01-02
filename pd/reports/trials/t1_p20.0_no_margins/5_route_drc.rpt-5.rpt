@@ -1,0 +1,24 @@
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.3450, 265.0100) - (383.4850, 265.1450) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.3450, 265.0100) - (383.4850, 265.1500) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.3450, 265.0100) - (383.5550, 265.1450) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.3450, 265.0100) - (383.5550, 265.1500) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.3450, 265.0100) - (384.0400, 265.1450) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.3450, 265.0100) - (384.0400, 265.1500) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.7500, 265.0100) - (384.0400, 265.1450) on Layer met1
+violation type: Short
+	srcs: net:net580 net:_05327_
+	bbox = (383.7500, 265.0100) - (384.0400, 265.1500) on Layer met1

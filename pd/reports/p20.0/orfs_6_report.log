@@ -1,0 +1,82 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /work/build/orfs/objects/binary_libs/sky130hd/sky130_fd_sc_hd__ss_100C_1v60@12845260-1798866867-efff3cde.blib
+read_liberty /work/build/orfs/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1798598908-ed1652ed.blib
+read_liberty /work/build/orfs/objects/binary_libs/sky130hd/sky130_fd_sc_hd__ff_n40C_1v95@12918504-1798866866-efff3cde.blib
+define_scene ss -liberty /work/build/orfs/objects/binary_libs/sky130hd/sky130_fd_sc_hd__ss_100C_1v60@12845260-1798866867-efff3cde.blib
+define_scene tt -liberty /work/build/orfs/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1798598908-ed1652ed.blib
+define_scene ff -liberty /work/build/orfs/objects/binary_libs/sky130hd/sky130_fd_sc_hd__ff_n40C_1v95@12918504-1798866866-efff3cde.blib
+set_scene ss
+read_db /work/build/orfs/results/sky130hd/rv32f_fpu/p20.0/6_1_fill.odb
+read_sdc /work/build/orfs/results/sky130hd/rv32f_fpu/p20.0/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING STA-0450] virtual clock vclk can not be propagated.
+write_sdc -no_timestamp /work/build/orfs/results/sky130hd/rv32f_fpu/p20.0/6_final.sdc
+write_db /work/build/orfs/results/sky130hd/rv32f_fpu/p20.0/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:07.14[h:]min:sec. CPU time: user 5.26 sys 0.57 (81%). Peak memory: 70352KB.
+Global output passed lec test
+Elapsed time: 0:12.57[h:]min:sec. CPU time: user 10.65 sys 0.91 (92%). Peak memory: 133356KB.
+Global output passed sec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation rv32f_fpu (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 41575 rc segments
+[INFO RCX-0439] Coupling Cap extraction rv32f_fpu ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 54% of 85332 wires extracted
+[INFO RCX-0442] 100% of 85332 wires extracted
+[INFO RCX-0045] Extract 10473 nets, 51874 rsegs, 51874 caps, 96148 ccs
+[INFO RCX-0443] 10473 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+########## IR report #################
+Net              : VDD
+Corner           : ss
+Total power      : 5.23e-03 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 5.27e-06 V
+Worstcase IR drop: 6.49e-05 V
+Percentage drop  : 0.00 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : ss
+Total power      : 5.23e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 6.16e-05 V
+Average voltage  : 4.85e-06 V
+Average IR drop  : 4.85e-06 V
+Worstcase IR drop: 6.16e-05 V
+Percentage drop  : 0.00 %
+######################################
+Cell type report:                       Count        Area
+  Fill cell                             19933   116496.73
+  Tap cell                               2788     3488.35
+  Antenna cell                              4       10.01
+  Clock buffer                             92     2089.50
+  Timing Repair Buffer                    579     3275.64
+  Inverter                                377     1415.11
+  Clock inverter                           56      721.94
+  Sequential cell                         690    20672.33
+  Multi-Input combinational cell         7598    59109.19
+  Total                                 32117   207278.80
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 90782 um^2 44% utilization.
+Elapsed time: 2:43.93[h:]min:sec. CPU time: user 114.99 sys 11.52 (77%). Peak memory: 473824KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             7        6     0.82       68 N/A

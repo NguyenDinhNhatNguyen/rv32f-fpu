@@ -1,0 +1,96 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89036, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89037, net ANTENNA_9 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89143, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89208, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89209, net ANTENNA_9 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89381, instance ANTENNA_5:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89386, net ANTENNA_5 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89431, net ANTENNA_5 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 89813, net ANTENNA_10 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92713, instance ANTENNA_6:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92718, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92727, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92728, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92729, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92750, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92751, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92757, net ANTENNA_6 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92820, instance ANTENNA_7:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92825, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92829, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92830, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92831, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92832, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92833, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 92864, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 110195, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 184086, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 196962, net ANTENNA_4 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 244033, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 244214, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 250698, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 250841, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 252431, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 293875, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 294072, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 312765, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 313399, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 319022, net ANTENNA_7 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 320381, instance ANTENNA_8:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 320396, net ANTENNA_8 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 320558, net ANTENNA_8 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 320892, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 342893, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 342894, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 342895, net ANTENNA_1 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357614, instance ANTENNA_3:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357621, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357641, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357644, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357668, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357670, net ANTENNA_3 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 357703, net ANTENNA_3 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368348, instance ANTENNA_10:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368353, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368357, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368358, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368373, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368377, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368383, net ANTENNA_10 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368389, instance ANTENNA_9:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368394, net ANTENNA_9 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368411, net ANTENNA_9 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368413, net ANTENNA_9 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 368424, net ANTENNA_9 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 375655, net ANTENNA_7 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 384697, net ANTENNA_1 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390452, instance ANTENNA_1:DIODE not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390454, instance ANTENNA_4:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390463, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390465, net ANTENNA_4 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390522, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390523, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390524, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390525, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390526, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390527, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390528, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390529, net ANTENNA_4 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390612, net ANTENNA_4 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390614, net ANTENNA_1 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 390615, net ANTENNA_1 not found.
+[WARNING STA-1648] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 408428, instance ANTENNA_2:DIODE not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 408433, net ANTENNA_2 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 408459, net ANTENNA_2 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 410737, net ANTENNA_10 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 411161, net ANTENNA_6 not found.
+[WARNING STA-1650] /work/build/orfs/results/sky130hd/rv32f_fpu/p12.0/6_final.spef line 411162, net ANTENNA_6 not found.
+== corner ss -> /work/reports/p12.0/sta_ss.rpt
+== corner tt -> /work/reports/p12.0/sta_tt.rpt
+== corner ff -> /work/reports/p12.0/sta_ff.rpt
