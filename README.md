@@ -30,6 +30,16 @@ Divide and square root take 6 cycles when an operand is zero, infinite or NaN, o
 
 ## Pipeline
 
+```mermaid
+flowchart LR
+  IN["valid_i, op_i, rm_i,<br/>a_i, b_i, c_i, tag_i"] --> S1
+  S1["S1<br/>fpu_classify x3,<br/>fpu_direct, fpu_fma_special,<br/>alignment distance"] --> S2["S2<br/>24x24 multiply,<br/>addend shift"]
+  S1 <-->|"div, sqrt"| DS["fpu_divsqrt<br/>one result bit per cycle"]
+  S2 --> S3["S3<br/>77-bit add"] --> S4["S4<br/>fpu_norm_ctrl<br/>leading zeros"] --> S5["S5<br/>fpu_norm_shift"] --> S6["S6<br/>round, pack, flags"] --> OUT["valid_o, result_o,<br/>flags_o, tag_o"]
+  S1 -.->|"results that need no rounding"| S6
+  OUT -.->|"ready_i low holds every full stage"| S1
+```
+
 ```text
 S1  classify operands, compute the alignment, resolve NaN / infinity / compare / sign cases
 S2  multiply, and shift the addend into place
